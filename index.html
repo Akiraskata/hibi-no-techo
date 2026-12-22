@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日々の手帖 — 日本の暮らし・手帳・家計簿</title>
+  <meta name="description" content="和暦・六曜・祝日対応のスケジュール手帳、振り返り日記、日式家計簿、ワンクリック印刷レポート、ゴミ出し・公共料金・手続き管理をひとつにまとめた日本の暮らし管理手帖。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="日々の手帖" />
+  <script src="./vendor/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+    .font-mincho {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       CURATED JAPANESE TRADITIONAL COLOR PALETTES (日本の伝統色テーマ)
+       Scoped on #app[data-palette] so host tokens on :root are untouched.
+       ===================================================================== */
+
+    /* 1. 和紙・藍 (Washi Cream & Deep Indigo — Warm Hobonichi Stationery) */
+    #app[data-palette="washi"] {
+      --wa-bg: #F6F1E7;
+      --wa-header: rgba(246, 241, 231, 0.94);
+      --wa-card: #FFFDF9;
+      --wa-soft: #EFE8DC;
+      --wa-hover: #E8DFCF;
+      --wa-border: #DFD5C5;
+      --wa-border-strong: #CBBFA9;
+      --wa-fg: #26221E;
+      --wa-muted: #6E655A;
+      --wa-primary: #2B4C65;        /* 藍鉄 Aitetsu */
+      --wa-primary-fg: #FFFDF9;
+      --wa-shu: #C04438;            /* 朱・茜 Akane (日・祝・印章) */
+      --wa-sat: #3A6B8C;            /* 浅葱藍 Asagi (土曜) */
+      --wa-matcha: #457252;         /* 抹茶 Matcha (収入・達成) */
+      --wa-amber: #B07625;          /* 琥珀 Kohaku (未払・注意) */
+      --wa-fuji: #70597D;           /* 藤紫 Fuji (交際・娯楽) */
+      --wa-teal: #3B7A7A;           /* 青磁 Seiji (学び・教養) */
+      --wa-paper-line: rgba(163, 146, 120, 0.19);
+      --wa-shadow: 0 1px 3px rgba(38, 34, 30, 0.05), 0 1px 1px rgba(38, 34, 30, 0.03);
+      --wa-chart-1: #2B4C65;
+      --wa-chart-2: #C04438;
+      --wa-chart-3: #457252;
+      --wa-chart-4: #C48A34;
+      --wa-chart-5: #7A5F87;
+      --wa-chart-6: #3F8282;
+    }
+
+    /* 2. 抹茶・竹紙 (Matcha & Bamboo Paper — Serene Kyoto Tea Room) */
+    #app[data-palette="matcha"] {
+      --wa-bg: #F1F4EC;
+      --wa-header: rgba(241, 244, 236, 0.94);
+      --wa-card: #FCFDF9;
+      --wa-soft: #E5ECDD;
+      --wa-hover: #DAE4CF;
+      --wa-border: #D2DCC8;
+      --wa-border-strong: #B8C7AA;
+      --wa-fg: #1F2921;
+      --wa-muted: #5C6B5E;
+      --wa-primary: #3A6649;        /* 深抹茶 */
+      --wa-primary-fg: #FCFDF9;
+      --wa-shu: #BE4A3D;            /* 柿朱 */
+      --wa-sat: #3D6B82;            /* 納戸 */
+      --wa-matcha: #2F754B;         /* 常磐 */
+      --wa-amber: #A87324;          /* 朽葉 */
+      --wa-fuji: #6E5D7A;           /* 鳩羽 */
+      --wa-teal: #3B786F;           /* 青竹 */
+      --wa-paper-line: rgba(94, 118, 96, 0.17);
+      --wa-shadow: 0 1px 3px rgba(31, 41, 33, 0.05), 0 1px 1px rgba(31, 41, 33, 0.03);
+      --wa-chart-1: #3A6649;
+      --wa-chart-2: #C27B36;
+      --wa-chart-3: #3D6B82;
+      --wa-chart-4: #BE4A3D;
+      --wa-chart-5: #7A6382;
+      --wa-chart-6: #638F5C;
+    }
+
+    /* 3. 藍染・白磁 (Indigo & White Porcelain — Crisp Modern Japanese) */
+    #app[data-palette="ai"] {
+      --wa-bg: #F2F5F9;
+      --wa-header: rgba(242, 245, 249, 0.94);
+      --wa-card: #FFFFFF;
+      --wa-soft: #E7EDF5;
+      --wa-hover: #DCE5F0;
+      --wa-border: #D5DFEC;
+      --wa-border-strong: #BAC9DC;
+      --wa-fg: #1A2330;
+      --wa-muted: #5A6778;
+      --wa-primary: #1F446E;        /* 本藍 */
+      --wa-primary-fg: #FFFFFF;
+      --wa-shu: #C24141;            /* 紅 */
+      --wa-sat: #2D6A9F;            /* 群青 */
+      --wa-matcha: #2E7A5B;         /* 若竹 */
+      --wa-amber: #B47420;          /* 山吹 */
+      --wa-fuji: #665685;           /* 江戸紫 */
+      --wa-teal: #2E7B88;           /* 浅葱 */
+      --wa-paper-line: rgba(90, 114, 148, 0.16);
+      --wa-shadow: 0 1px 3px rgba(26, 35, 48, 0.05), 0 1px 1px rgba(26, 35, 48, 0.03);
+      --wa-chart-1: #1F446E;
+      --wa-chart-2: #2E7B88;
+      --wa-chart-3: #C24141;
+      --wa-chart-4: #C4872E;
+      --wa-chart-5: #2E7A5B;
+      --wa-chart-6: #6E5D8F;
+    }
+
+    /* 4. 墨夜・和紙灯 (Sumi Night — Warm Japanese Dark Mode) */
+    #app[data-palette="sumi"] {
+      --wa-bg: #171614;
+      --wa-header: rgba(23, 22, 20, 0.94);
+      --wa-card: #211F1C;
+      --wa-soft: #2C2924;
+      --wa-hover: #36322C;
+      --wa-border: #38332C;
+      --wa-border-strong: #4C453C;
+      --wa-fg: #EFEAE1;
+      --wa-muted: #A39A8E;
+      --wa-primary: #7CAAD0;        /* 淡藍 */
+      --wa-primary-fg: #14191F;
+      --wa-shu: #E07063;            /* 淡朱 */
+      --wa-sat: #76B0D6;            /* 空色 */
+      --wa-matcha: #74B387;         /* 若草 */
+      --wa-amber: #E0A852;          /* 黄金 */
+      --wa-fuji: #B198C4;           /* 淡藤 */
+      --wa-teal: #6BB3B3;           /* 淡青磁 */
+      --wa-paper-line: rgba(239, 234, 225, 0.09);
+      --wa-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --wa-chart-1: #7CAAD0;
+      --wa-chart-2: #E07063;
+      --wa-chart-3: #74B387;
+      --wa-chart-4: #E0A852;
+      --wa-chart-5: #B198C4;
+      --wa-chart-6: #6BB3B3;
+    }
+
+    /* Core themed utility surfaces */
+    #app {
+      background-color: var(--wa-bg);
+      color: var(--wa-fg);
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .wa-card {
+      background-color: var(--wa-card);
+      border: 1px solid var(--wa-border);
+      box-shadow: var(--wa-shadow);
+    }
+    .wa-subcard {
+      background-color: var(--wa-bg);
+      border: 1px solid var(--wa-border);
+    }
+    .wa-header-bar {
+      background-color: var(--wa-header);
+      border-bottom: 1px solid var(--wa-border);
+    }
+    .wa-input {
+      background-color: var(--wa-card);
+      border: 1px solid var(--wa-border-strong);
+      color: var(--wa-fg);
+    }
+    .wa-input::placeholder {
+      color: var(--wa-muted);
+      opacity: 0.78;
+    }
+    .wa-input:focus {
+      outline: none;
+      border-color: var(--wa-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--wa-primary) 22%, transparent);
+    }
+    .wa-btn-primary {
+      background-color: var(--wa-primary);
+      color: var(--wa-primary-fg);
+    }
+    .wa-btn-primary:hover {
+      filter: brightness(1.06);
+    }
+    .wa-btn-ghost {
+      background-color: var(--wa-card);
+      border: 1px solid var(--wa-border);
+      color: var(--wa-fg);
+    }
+    .wa-btn-ghost:hover {
+      background-color: var(--wa-soft);
+    }
+
+    /* Authentic Hobonichi-style fine 20px graph paper inside diary */
+    .techo-grid {
+      background-color: var(--wa-card);
+      background-image:
+        linear-gradient(to right, var(--wa-paper-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--wa-paper-line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: -1px -1px;
+    }
+
+    .hanko-seal {
+      border: 1.5px solid var(--wa-shu);
+      color: var(--wa-shu);
+      background-color: color-mix(in srgb, var(--wa-shu) 7%, var(--wa-card));
+    }
+    .hanko-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-width: 1px;
+      border-radius: 4px;
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+
+    .tab-active {
+      color: var(--wa-primary);
+      border-bottom: 2px solid var(--wa-primary);
+      font-weight: 600;
+    }
+    .tab-idle {
+      color: var(--wa-muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-idle:hover {
+      color: var(--wa-fg);
+    }
+
+    /* Palette swatch dot */
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--wa-border);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .swatch-btn[data-active="true"] {
+      border-color: var(--wa-primary);
+      background-color: color-mix(in srgb, var(--wa-primary) 12%, var(--wa-card));
+      color: var(--wa-fg);
+      font-weight: 600;
+    }
+    .swatch-btn[data-active="false"] {
+      background-color: var(--wa-card);
+      color: var(--wa-muted);
+    }
+    .swatch-btn[data-active="false"]:hover {
+      background-color: var(--wa-soft);
+      color: var(--wa-fg);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--wa-border-strong); border-radius: 999px; }
+
+    .fade-in { animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       A4 PRINT STYLESHEET (ワンクリック月間家計簿レポート印刷)
+       ===================================================================== */
+    #print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #ffffff !important; color: #1a1a1a !important; }
+      #app { display: none !important; }
+      #print-sheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #1a1a1a !important;
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" data-palette="washi" class="min-h-screen flex flex-col">
+    <!-- Subtle Japanese Indigo Top Accent Rule -->
+    <div class="h-1 w-full" style="background: linear-gradient(90deg, var(--wa-primary) 0%, var(--wa-teal) 55%, var(--wa-shu) 100%);"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 wa-header-bar backdrop-blur-sm">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2.5">
+          <!-- Brand + Today Wareki -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded hanko-seal flex items-center justify-center shrink-0 select-none" aria-hidden="true">
+              <span class="font-mincho text-xs font-bold leading-none tracking-tight">日帖</span>
+            </div>
+            <div class="min-w-0">
+              <h1 class="font-mincho text-base sm:text-lg font-semibold tracking-widest truncate">日々の手帖</h1>
+              <p id="header-wareki" class="text-xs truncate tabular" style="color: var(--wa-muted);"></p>
+            </div>
+          </div>
+
+          <!-- Palette Switcher + Utility Actions -->
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <!-- Japanese Traditional Color Palette Picker -->
+            <div class="hidden md:flex items-center gap-1 mr-1" role="group" aria-label="配色テーマ切替">
+              <button type="button" class="swatch-btn" data-set-palette="washi" data-active="true" title="和紙・藍（生成り）">
+                <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#F6F1E7; box-shadow: inset 0 0 0 2px #2B4C65;"></span>
+                <span>和紙</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="matcha" data-active="false" title="抹茶・竹紙">
+                <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#3A6649;"></span>
+                <span>抹茶</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="ai" data-active="false" title="藍染・白磁">
+                <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#1F446E;"></span>
+                <span>藍染</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="sumi" data-active="false" title="墨夜（ダーク）">
+                <span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background:#211F1C;"></span>
+                <span>墨夜</span>
+              </button>
+            </div>
+
+            <!-- Compact mobile palette selector -->
+            <select id="select-palette-mobile" aria-label="配色テーマ"
+              class="md:hidden px-2 py-1.5 text-xs rounded-lg wa-input cursor-pointer">
+              <option value="washi">配色：和紙</option>
+              <option value="matcha">配色：抹茶</option>
+              <option value="ai">配色：藍染</option>
+              <option value="sumi">配色：墨夜</option>
+            </select>
+
+            <button id="btn-quick-print" type="button"
+              class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost transition cursor-pointer"
+              title="今月の家計簿レポートをA4形式で表示・印刷">
+              月間印刷
+            </button>
+            <button id="btn-jump-today" type="button"
+              class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost transition cursor-pointer">
+              今日へ
+            </button>
+            <button id="btn-open-data-modal" type="button"
+              class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost transition cursor-pointer"
+              style="color: var(--wa-muted);">
+              データ管理
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="メインメニュー" class="flex items-center gap-1 sm:gap-5 overflow-x-auto whitespace-nowrap -mb-px">
+          <button data-tab="daily" id="tab-daily" type="button" class="nav-tab px-3 py-2.5 text-xs sm:text-sm transition cursor-pointer shrink-0">
+            今日の手帖
+          </button>
+          <button data-tab="calendar" id="tab-calendar" type="button" class="nav-tab px-3 py-2.5 text-xs sm:text-sm transition cursor-pointer shrink-0">
+            月間カレンダー
+          </button>
+          <button data-tab="kakeibo" id="tab-kakeibo" type="button" class="nav-tab px-3 py-2.5 text-xs sm:text-sm transition cursor-pointer shrink-0">
+            家計簿
+          </button>
+          <button data-tab="kurashi" id="tab-kurashi" type="button" class="nav-tab px-3 py-2.5 text-xs sm:text-sm transition cursor-pointer shrink-0">
+            暮らし管理
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 fade-in"></main>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite"
+      class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-lg wa-card text-xs font-medium">
+    </div>
+
+    <!-- Print Preview Modal (月間家計簿レポート A4) -->
+    <div id="print-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-xs">
+      <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-xl wa-card overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-5 py-3.5" style="border-bottom: 1px solid var(--wa-border);">
+          <div>
+            <h2 class="font-mincho text-base font-semibold">月間家計簿レポート（A4印刷プレビュー）</h2>
+            <p class="text-xs" style="color: var(--wa-muted);">このままワンクリックで印刷またはPDF保存できます</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-exec-print" type="button"
+              class="px-3.5 py-1.5 text-xs rounded-lg wa-btn-primary font-medium cursor-pointer">
+              印刷 / PDF保存
+            </button>
+            <button id="btn-close-print-modal" type="button"
+              class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">
+              閉じる
+            </button>
+          </div>
+        </div>
+        <div id="print-preview-body" class="flex-1 overflow-y-auto p-4 sm:p-6" style="background-color: var(--wa-soft);"></div>
+      </div>
+    </div>
+
+    <!-- Receipt Scan Modal (レシート読取・撮影デモ) -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+      <div class="w-full max-w-lg rounded-xl wa-card p-5 space-y-4">
+        <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--wa-border);">
+          <div>
+            <h2 class="font-mincho text-base font-semibold">レシート読取（撮影・画像アップロード）</h2>
+            <p class="text-xs" style="color: var(--wa-muted);">日本のレシート画像または見本から金額・費目を自動入力</p>
+          </div>
+          <button id="btn-close-receipt-modal" type="button" class="text-xs px-2 py-1 rounded wa-btn-ghost cursor-pointer">閉じる</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <label class="block p-4 rounded-lg text-center cursor-pointer transition"
+            style="border: 1.5px dashed var(--wa-border-strong); background-color: var(--wa-bg);">
+            <span class="block font-medium mb-1">カメラで撮影 ／ レシート画像を選択</span>
+            <span class="block" style="color: var(--wa-muted);">スマホではタップでカメラ起動（JPG / PNG対応）</span>
+            <input id="input-receipt-file" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+
+          <div id="receipt-image-wrap" class="hidden rounded-lg overflow-hidden max-h-44 flex items-center justify-center" style="border: 1px solid var(--wa-border); background-color: var(--wa-soft);">
+            <img id="receipt-preview-img" alt="選択したレシート画像" class="max-h-44 object-contain" />
+          </div>
+
+          <!-- Sample Japanese Receipts for Instant Demo -->
+          <div class="space-y-1.5">
+            <p style="color: var(--wa-muted);">見本レシートで読み取りを試す：</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-sample-receipt="seven" class="px-2.5 py-1.5 rounded-lg wa-btn-ghost cursor-pointer">
+                セブン-イレブン（¥648）
+              </button>
+              <button type="button" data-sample-receipt="life" class="px-2.5 py-1.5 rounded-lg wa-btn-ghost cursor-pointer">
+                スーパーライフ（¥2,380）
+              </button>
+              <button type="button" data-sample-receipt="matsukiyo" class="px-2.5 py-1.5 rounded-lg wa-btn-ghost cursor-pointer">
+                マツモトキヨシ（¥1,540）
+              </button>
+            </div>
+          </div>
+
+          <form id="form-receipt-confirm" class="space-y-2.5 pt-2" style="border-top: 1px solid var(--wa-border);">
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span style="color: var(--wa-muted);">利用日</span>
+                <input id="rcpt-date" name="date" type="date" required class="w-full px-2.5 py-1.5 rounded-lg wa-input tabular" />
+              </label>
+              <label class="block space-y-1">
+                <span style="color: var(--wa-muted);">税込合計（円）</span>
+                <input id="rcpt-amount" name="amount" type="number" min="1" required placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg wa-input tabular text-right" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span style="color: var(--wa-muted);">自動判定費目</span>
+                <select id="rcpt-category" name="category" class="w-full px-2.5 py-1.5 rounded-lg wa-input"></select>
+              </label>
+              <label class="block space-y-1">
+                <span style="color: var(--wa-muted);">決済方法</span>
+                <select id="rcpt-payment" name="payment" class="w-full px-2.5 py-1.5 rounded-lg wa-input"></select>
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span style="color: var(--wa-muted);">店舗名・内訳メモ（軽減税率8%/10%等）</span>
+              <input id="rcpt-memo" name="memo" type="text" placeholder="例：スーパーライフ（食品8%対象）" class="w-full px-2.5 py-1.5 rounded-lg wa-input" />
+            </label>
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="submit" class="px-4 py-2 rounded-lg wa-btn-primary font-medium cursor-pointer">
+                この内容で家計簿に記帳する
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Management Modal -->
+    <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+      <div class="w-full max-w-md rounded-xl wa-card p-5 space-y-4">
+        <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--wa-border);">
+          <h2 class="font-mincho text-base font-semibold">データ管理・バックアップ</h2>
+          <button id="btn-close-data-modal" type="button" class="text-xs px-2 py-1 rounded wa-btn-ghost cursor-pointer">閉じる</button>
+        </div>
+        <p class="text-xs leading-relaxed" style="color: var(--wa-muted);">
+          手帖・家計簿・暮らし設定はすべてお使いのブラウザ（ローカル保存）に自動保存されます。定期的なバックアップ書き出しをおすすめします。
+        </p>
+        <div class="space-y-2.5 text-xs">
+          <button id="btn-export-json" type="button"
+            class="w-full px-3 py-2.5 text-left rounded-lg wa-btn-ghost transition flex items-center justify-between cursor-pointer">
+            <span>全データをJSON形式で保存（バックアップ）</span>
+            <span style="color: var(--wa-muted);">↓ JSON</span>
+          </button>
+          <label class="w-full px-3 py-2.5 text-left rounded-lg wa-btn-ghost transition flex items-center justify-between cursor-pointer">
+            <span>JSONファイルから復元（読み込み）</span>
+            <span style="color: var(--wa-muted);">↑ 読込</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btn-export-csv" type="button"
+            class="w-full px-3 py-2.5 text-left rounded-lg wa-btn-ghost transition flex items-center justify-between cursor-pointer">
+            <span>家計簿をCSV形式で書き出し（Excel対応）</span>
+            <span style="color: var(--wa-muted);">↓ CSV</span>
+          </button>
+          <div class="pt-2.5 flex gap-2" style="border-top: 1px solid var(--wa-border);">
+            <button id="btn-reset-sample" type="button"
+              class="flex-1 px-3 py-2 rounded-lg wa-btn-ghost transition cursor-pointer" style="color: var(--wa-muted);">
+              見本データに戻す
+            </button>
+            <button id="btn-clear-all" type="button"
+              class="flex-1 px-3 py-2 rounded-lg transition cursor-pointer"
+              style="border: 1px solid color-mix(in srgb, var(--wa-shu) 45%, transparent); color: var(--wa-shu); background-color: color-mix(in srgb, var(--wa-shu) 7%, var(--wa-card));">
+              全データ消去
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated A4 Print Container -->
+  <div id="print-sheet"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. JAPANESE CALENDAR ENGINE (和暦・曜日・祝日・六曜・歳時記)
+      // =========================================================================
+
+      const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
+      const ROKUYO_NAMES = ['大安', '赤口', '先勝', '友引', '先負', '仏滅'];
+      const ROKUYO_HINTS = {
+        '大安': '終日吉（何事にも良い日）',
+        '赤口': '正午のみ吉（朝夕は凶）',
+        '先勝': '午前は吉・午後は凶',
+        '友引': '朝夕は吉・昼は凶',
+        '先負': '午前は凶・午後は吉',
+        '仏滅': '終日控えめに過ごす日'
+      };
+
+      const HOLIDAYS_JP = {
+        '2025-01-01': '元日', '2025-01-13': '成人の日', '2025-02-11': '建国記念の日',
+        '2025-02-23': '天皇誕生日', '2025-02-24': '振替休日', '2025-03-20': '春分の日',
+        '2025-04-29': '昭和の日', '2025-05-03': '憲法記念日', '2025-05-04': 'みどりの日',
+        '2025-05-05': 'こどもの日', '2025-05-06': '振替休日', '2025-07-21': '海の日',
+        '2025-08-11': '山の日', '2025-09-15': '敬老の日', '2025-09-23': '秋分の日',
+        '2025-10-13': 'スポーツの日', '2025-11-03': '文化の日', '2025-11-23': '勤労感謝の日',
+        '2025-11-24': '振替休日',
+        '2026-01-01': '元日', '2026-01-12': '成人の日', '2026-02-11': '建国記念の日',
+        '2026-02-23': '天皇誕生日', '2026-03-20': '春分の日', '2026-04-29': '昭和の日',
+        '2026-05-03': '憲法記念日', '2026-05-04': 'みどりの日', '2026-05-05': 'こどもの日',
+        '2026-05-06': '振替休日', '2026-07-20': '海の日', '2026-08-11': '山の日',
+        '2026-09-21': '敬老の日', '2026-09-22': '国民の休日', '2026-09-23': '秋分の日',
+        '2026-10-12': 'スポーツの日', '2026-11-03': '文化の日', '2026-11-23': '勤労感謝の日',
+        '2027-01-01': '元日', '2027-01-11': '成人の日', '2027-02-11': '建国記念の日',
+        '2027-02-23': '天皇誕生日', '2027-03-21': '春分の日', '2027-03-22': '振替休日',
+        '2027-04-29': '昭和の日', '2027-05-03': '憲法記念日', '2027-05-04': 'みどりの日',
+        '2027-05-05': 'こどもの日', '2027-07-19': '海の日', '2027-08-11': '山の日',
+        '2027-09-20': '敬老の日', '2027-09-23': '秋分の日', '2027-10-11': 'スポーツの日',
+        '2027-11-03': '文化の日', '2027-11-23': '勤労感謝の日',
+        '2028-01-01': '元日', '2028-01-10': '成人の日', '2028-02-11': '建国記念の日',
+        '2028-02-23': '天皇誕生日', '2028-03-20': '春分の日', '2028-04-29': '昭和の日',
+        '2028-05-03': '憲法記念日', '2028-05-04': 'みどりの日', '2028-05-05': 'こどもの日',
+        '2028-07-17': '海の日', '2028-08-11': '山の日', '2028-09-18': '敬老の日',
+        '2028-09-22': '秋分の日', '2028-10-09': 'スポーツの日', '2028-11-03': '文化の日',
+        '2028-11-23': '勤労感謝の日'
+      };
+
+      const SAIJIKI_MM_DD = {
+        '01-07': '七草', '01-11': '鏡開き', '02-03': '節分', '02-04': '立春',
+        '03-03': '雛祭り', '04-05': '清明', '05-05': '端午の節句', '06-21': '夏至',
+        '07-07': '七夕', '08-07': '立秋', '08-13': '盆の入り', '11-07': '立冬',
+        '11-15': '七五三', '12-22': '冬至', '12-31': '大晦日'
+      };
+
+      const LUNAR_MONTHS_JST = [
+        { date: '2025-11-20', m: 10 }, { date: '2025-12-20', m: 11 },
+        { date: '2026-01-19', m: 12 }, { date: '2026-02-17', m: 1 },
+        { date: '2026-03-19', m: 2 },  { date: '2026-04-17', m: 3 },
+        { date: '2026-05-17', m: 4 },  { date: '2026-06-15', m: 5 },
+        { date: '2026-07-14', m: 6 },  { date: '2026-08-13', m: 7 },
+        { date: '2026-09-11', m: 8 },  { date: '2026-10-11', m: 9 },
+        { date: '2026-11-09', m: 10 }, { date: '2026-12-09', m: 11 },
+        { date: '2027-01-08', m: 12 }, { date: '2027-02-07', m: 1 },
+        { date: '2027-03-08', m: 2 },  { date: '2027-04-07', m: 3 },
+        { date: '2027-05-06', m: 4 },  { date: '2027-06-05', m: 5 },
+        { date: '2027-07-04', m: 6 },  { date: '2027-08-02', m: 7 },
+        { date: '2027-09-01', m: 8 },  { date: '2027-09-30', m: 9 },
+        { date: '2027-10-29', m: 10 }, { date: '2027-11-28', m: 11 },
+        { date: '2027-12-28', m: 12 }, { date: '2028-01-27', m: 1 },
+        { date: '2028-02-25', m: 2 },  { date: '2028-03-26', m: 3 },
+        { date: '2028-04-25', m: 4 },  { date: '2028-05-24', m: 5 },
+        { date: '2028-06-23', m: 5 },  { date: '2028-07-22', m: 6 },
+        { date: '2028-08-20', m: 7 }
+      ];
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function toDateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+      function parseDateStr(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function addDays(dateStr, delta) {
+        const d = parseDateStr(dateStr);
+        d.setDate(d.getDate() + delta);
+        return toDateStr(d);
+      }
+      function getTodayJST() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).format(new Date());
+        } catch (e) {
+          return toDateStr(new Date());
+        }
+      }
+      function getWarekiYear(year, month = 5, day = 1) {
+        const ymd = year * 10000 + month * 100 + day;
+        if (ymd >= 20190501) {
+          const r = year - 2018;
+          return `令和${r === 1 ? '元' : r}年`;
+        }
+        if (ymd >= 19890108) {
+          const h = year - 1988;
+          return `平成${h === 1 ? '元' : h}年`;
+        }
+        return `${year}年`;
+      }
+      function formatJapaneseDateFull(dateStr) {
+        const d = parseDateStr(dateStr);
+        const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+        return `${getWarekiYear(y, m, day)} ${m}月${day}日（${WEEKDAYS_JP[d.getDay()]}）`;
+      }
+      function formatJapaneseMonth(ymStr) {
+        const [y, m] = ymStr.split('-').map(Number);
+        return `${getWarekiYear(y, m, 1)} ${m}月`;
+      }
+      function getHolidayName(dateStr) { return HOLIDAYS_JP[dateStr] || null; }
+      function getSaijiki(dateStr) { return SAIJIKI_MM_DD[dateStr.slice(5)] || null; }
+      function getRokuyo(dateStr) {
+        const targetTime = parseDateStr(dateStr).getTime();
+        let chosen = null;
+        for (let i = LUNAR_MONTHS_JST.length - 1; i >= 0; i--) {
+          const anchorTime = parseDateStr(LUNAR_MONTHS_JST[i].date).getTime();
+          if (targetTime >= anchorTime) {
+            chosen = { anchorTime, m: LUNAR_MONTHS_JST[i].m };
+            break;
+          }
+        }
+        if (chosen) {
+          const diffDays = Math.round((targetTime - chosen.anchorTime) / 86400000);
+          if (diffDays >= 0 && diffDays <= 30) {
+            const lunarDay = diffDays + 1;
+            return { name: ROKUYO_NAMES[(chosen.m + lunarDay) % 6], lunarText: `旧${chosen.m}/${lunarDay}` };
+          }
+        }
+        const base = parseDateStr('2026-02-17').getTime();
+        const days = Math.round((targetTime - base) / 86400000);
+        const synodic = 29.530588861;
+        const lunations = Math.floor(days / synodic);
+        const lMonth = ((lunations % 12) + 12) % 12 + 1;
+        const lDay = Math.floor(days - lunations * synodic) + 1;
+        return { name: ROKUYO_NAMES[(lMonth + lDay) % 6], lunarText: `旧${lMonth}/${lDay}` };
+      }
+      function getNthWeekdayOfMonth(dateStr) {
+        return Math.floor((parseDateStr(dateStr).getDate() - 1) / 7) + 1;
+      }
+      function formatYen(num) {
+        const n = Math.round(Number(num) || 0);
+        return `${n < 0 ? '-' : ''}¥${Math.abs(n).toLocaleString('ja-JP')}`;
+      }
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      // =========================================================================
+      // 2. CONSTANTS, COLOR TOKENS & DEFAULT SAMPLE DATA
+      // =========================================================================
+
+      const STORAGE_KEY = 'hibi_no_techo_v1';
+
+      const SCHEDULE_CATEGORIES = [
+        '仕事', '用事', '役所・病院', '暮らし', '約束・交際', '買い物', '学び'
+      ];
+
+      const SCHEDULE_CAT_COLOR = {
+        '仕事': 'var(--wa-primary)',
+        '用事': 'var(--wa-muted)',
+        '役所・病院': 'var(--wa-shu)',
+        '暮らし': 'var(--wa-matcha)',
+        '約束・交際': 'var(--wa-fuji)',
+        '買い物': 'var(--wa-amber)',
+        '学び': 'var(--wa-teal)'
+      };
+
+      const EXPENSE_CATEGORIES = [
+        '食費', '外食費', '日用品', '交通費', '水道光熱費', '通信費',
+        '住居費', '医療・健康', '交際・娯楽', '衣服・美容', '特別費・その他'
+      ];
+      const INCOME_CATEGORIES = ['給与', '賞与', '副収入', 'その他収入'];
+      const PAYMENT_METHODS = [
+        '現金', 'クレジットカード', 'Suica・交通系IC', 'PayPay・QR決済', '口座振替'
+      ];
+      const KAKEIBO_TYPES = [
+        { id: 'needs', label: '生活必需', color: 'var(--wa-primary)' },
+        { id: 'wants', label: 'ゆとり・娯楽', color: 'var(--wa-amber)' },
+        { id: 'culture', label: '教養・学び', color: 'var(--wa-teal)' },
+        { id: 'unexpected', label: '特別・臨時', color: 'var(--wa-shu)' }
+      ];
+      const WEATHER_OPTIONS = [
+        { id: '快晴', icon: '☀', label: '快晴' },
+        { id: '晴', icon: '🌤', label: '晴' },
+        { id: '曇', icon: '☁', label: '曇' },
+        { id: '雨', icon: '☂', label: '雨' },
+        { id: '雪', icon: '❄', label: '雪' }
+      ];
+      const MOOD_OPTIONS = ['穏やか', '充実', '普通', '嬉しい', '疲れ気味'];
+
+      function pillStyle(cssColor) {
+        return `color: ${cssColor}; background-color: color-mix(in srgb, ${cssColor} 12%, var(--wa-card)); border: 1px solid color-mix(in srgb, ${cssColor} 28%, transparent);`;
+      }
+
+      function buildInitialState() {
+        const today = getTodayJST();
+        const ym = today.slice(0, 7);
+        const prev1 = addDays(today, -1);
+        const prev2 = addDays(today, -2);
+        const prev3 = addDays(today, -3);
+        const prev4 = addDays(today, -4);
+        const next1 = addDays(today, 1);
+        const next4 = addDays(today, 4);
+        const dDay = (dayNum) => `${ym}-${pad2(Math.min(dayNum, 28))}`;
+
+        return {
+          settings: {
+            palette: 'washi',
+            weekStartsMonday: true,
+            showRokuyo: true,
+            monthlyBudget: 160000
+          },
+          schedules: [
+            { id: uid(), date: today, start: '09:30', end: '10:30', title: '週次定例ミーティング', category: '仕事', location: 'オンライン', memo: '来週の進行確認', done: true },
+            { id: uid(), date: today, start: '12:15', end: '13:00', title: '商店街の定食屋で昼食', category: '暮らし', location: '駅前商店街', memo: '焼き魚定食', done: true },
+            { id: uid(), date: today, start: '17:30', end: '18:15', title: '区役所で住民票の受け取り', category: '役所・病院', location: '区役所 2階窓口', memo: 'マイナンバーカード持参・手数料300円', done: false },
+            { id: uid(), date: today, start: '19:30', end: '20:15', title: 'スーパーで食材の買い出し', category: '買い物', location: '駅近スーパー', memo: '柚子・かぼちゃ・牛乳・卵', done: false },
+            { id: uid(), date: next1, start: '10:00', end: '11:30', title: '郵便局で年賀状の投函', category: '用事', location: '本局ポスト', memo: '25日までの投函で元日配達', done: false },
+            { id: uid(), date: next4, start: '10:30', end: '11:15', title: '歯科定期検診・クリーニング', category: '役所・病院', location: 'さくら歯科クリニック', memo: 'マイナ保険証・診察券を持参', done: false }
+          ],
+          diaries: {
+            [today]: {
+              weather: '晴',
+              mood: '穏やか',
+              highlight: '冬の空気は澄んでいて気持ちが良い。今夜はゆず湯でゆっくり温まる予定。',
+              body: '午前中の打ち合わせが予定通りに終わり、少し余裕を持って動けた。\n夕方までに区役所の用事を済ませて、帰り道にスーパーへ寄る。年末に向けて少しずつ部屋の片付けと手続きも進めておきたい。'
+            },
+            [prev1]: {
+              weather: '曇',
+              mood: '充実',
+              highlight: '家の常備菜をまとめて仕込めた。',
+              body: '冷蔵庫の整理と買い出しを済ませた。今月の食費は今のところ予算内に収まっているので、この調子で無理なく続けたい。'
+            }
+          },
+          todos: [
+            { id: uid(), date: today, text: '年賀状の宛名確認と投函（12/25まで）', priority: '高', done: false },
+            { id: uid(), date: today, text: 'ふるさと納税ワンストップ特例申請書の準備', priority: '高', done: false },
+            { id: uid(), date: today, text: 'エアコンのフィルター掃除', priority: '中', done: false },
+            { id: uid(), date: today, text: '区役所窓口の受付時間を確認する', priority: '中', done: true }
+          ],
+          habits: [
+            { id: 'h1', name: '朝の白湯を飲む' },
+            { id: 'h2', name: '15分の散歩' },
+            { id: 'h3', name: '家計簿をつける' },
+            { id: 'h4', name: '読書（10ページ）' },
+            { id: 'h5', name: '就寝前ストレッチ' }
+          ],
+          habitLogs: {
+            [prev4]: { h1: true, h2: true, h3: true, h4: true },
+            [prev3]: { h1: true, h3: true, h4: true, h5: true },
+            [prev2]: { h1: true, h2: true, h3: true, h5: true },
+            [prev1]: { h1: true, h2: true, h3: true, h4: true, h5: true },
+            [today]: { h1: true, h3: true }
+          },
+          transactions: [
+            { id: uid(), date: dDay(1), type: 'expense', category: '住居費', amount: 82000, payment: '口座振替', kakeiboType: 'needs', memo: '12月分 家賃・管理費' },
+            { id: uid(), date: dDay(5), type: 'expense', category: '交通費', amount: 5000, payment: 'Suica・交通系IC', kakeiboType: 'needs', memo: 'モバイルSuicaチャージ' },
+            { id: uid(), date: dDay(10), type: 'expense', category: '通信費', amount: 7980, payment: 'クレジットカード', kakeiboType: 'needs', memo: '光回線・スマホ料金' },
+            { id: uid(), date: dDay(14), type: 'expense', category: '水道光熱費', amount: 6340, payment: 'クレジットカード', kakeiboType: 'needs', memo: '電気代（11月利用分）' },
+            { id: uid(), date: dDay(16), type: 'expense', category: '日用品', amount: 1650, payment: 'PayPay・QR決済', kakeiboType: 'needs', memo: 'ドラッグストア（洗剤・ティッシュ）' },
+            { id: uid(), date: dDay(18), type: 'expense', category: '交際・娯楽', amount: 1890, payment: 'クレジットカード', kakeiboType: 'culture', memo: '書店で文庫本・カフェ' },
+            { id: uid(), date: prev1, type: 'expense', category: '食費', amount: 3240, payment: 'Suica・交通系IC', kakeiboType: 'needs', memo: 'スーパーまとめ買い（野菜・魚・豆腐）' },
+            { id: uid(), date: today, type: 'expense', category: '外食費', amount: 1100, payment: '現金', kakeiboType: 'wants', memo: '商店街 定食ランチ' },
+            { id: uid(), date: dDay(20), type: 'income', category: '給与', amount: 285000, payment: '口座振替', kakeiboType: 'needs', memo: '12月分 給与振込' }
+          ],
+          garbageRules: [
+            { id: 'g1', name: '燃やすごみ（可燃）', days: [2, 5], weeks: [1, 2, 3, 4, 5], time: '朝8:00まで', memo: '生ごみは水気を切って半透明袋へ' },
+            { id: 'g2', name: 'プラスチック資源', days: [1], weeks: [1, 2, 3, 4, 5], time: '朝8:00まで', memo: '軽く洗ってプラマークを確認' },
+            { id: 'g3', name: '資源ごみ（ビン・カン・ペット）', days: [4], weeks: [1, 2, 3, 4, 5], time: '朝8:00まで', memo: 'ラベルとキャップを外して分別' },
+            { id: 'g4', name: '燃やさないごみ（不燃）', days: [3], weeks: [1, 3], time: '朝8:00まで', memo: '割れ物は新聞紙で包み「キケン」表示' },
+            { id: 'g5', name: '古紙・段ボール', days: [6], weeks: [2, 4], time: '朝8:30まで', memo: '雨天時は濡れないよう軒先へ・十文字結束' }
+          ],
+          fixedBills: [
+            { id: 'b1', name: '家賃・管理費', category: '住居費', amount: 82000, dueDay: '毎月27日', payment: '口座振替', paidMonths: { [ym]: true } },
+            { id: 'b2', name: '電気代（東京電力）', category: '水道光熱費', amount: 6340, dueDay: '毎月15日', payment: 'クレジットカード', paidMonths: { [ym]: true } },
+            { id: 'b3', name: '都市ガス代', category: '水道光熱費', amount: 4120, dueDay: '毎月20日', payment: 'クレジットカード', paidMonths: {} },
+            { id: 'b4', name: '水道代（隔月請求）', category: '水道光熱費', amount: 3800, dueDay: '偶数月25日', payment: '口座振替', paidMonths: {} },
+            { id: 'b5', name: '光回線・スマホ通信費', category: '通信費', amount: 7980, dueDay: '毎月26日', payment: 'クレジットカード', paidMonths: { [ym]: true } }
+          ],
+          procedures: [
+            { id: 'p1', title: 'ふるさと納税 ワンストップ特例申請書の郵送', kind: '役所・税務', dueDate: '2027-01-10', status: '未着手', memo: '申請書・マイナンバーカード両面コピー・返信用封筒' },
+            { id: 'p2', title: '歯科定期検診・クリーニング', kind: '病院・健康', dueDate: next4, status: '予約済', memo: '10:30予約／持ち物：マイナ保険証・診察券' },
+            { id: 'p3', title: '確定申告に向けた医療費・控除証明書の整理', kind: '役所・税務', dueDate: '2027-02-16', status: '未着手', memo: '医療費のお知らせ・生命保険料控除証明書をまとめる' }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildInitialState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return buildInitialState();
+          const defaults = buildInitialState();
+          return {
+            settings: { ...defaults.settings, ...(parsed.settings || {}) },
+            schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [],
+            diaries: parsed.diaries && typeof parsed.diaries === 'object' ? parsed.diaries : {},
+            todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+            habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+            habitLogs: parsed.habitLogs && typeof parsed.habitLogs === 'object' ? parsed.habitLogs : {},
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            garbageRules: Array.isArray(parsed.garbageRules) ? parsed.garbageRules : [],
+            fixedBills: Array.isArray(parsed.fixedBills) ? parsed.fixedBills : [],
+            procedures: Array.isArray(parsed.procedures) ? parsed.procedures : []
+          };
+        } catch (e) {
+          return buildInitialState();
+        }
+      }
+
+      let state = loadState();
+      const TODAY = getTodayJST();
+
+      const ui = {
+        activeTab: 'daily',
+        selectedDate: TODAY,
+        calendarMonth: TODAY.slice(0, 7),
+        kakeiboMonth: TODAY.slice(0, 7),
+        kakeiboFilterCat: 'すべて',
+        kakeiboFilterPay: 'すべて',
+        kakeiboSearch: '',
+        kakeiboFormType: 'expense',
+        showScheduleForm: false,
+        showGarbageForm: false,
+        showBillForm: false,
+        showProcForm: false
+      };
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function applyPalette(paletteName) {
+        const valid = ['washi', 'matcha', 'ai', 'sumi'];
+        const chosen = valid.includes(paletteName) ? paletteName : 'washi';
+        state.settings.palette = chosen;
+        const appEl = document.getElementById('app');
+        if (appEl) appEl.setAttribute('data-palette', chosen);
+        document.querySelectorAll('[data-set-palette]').forEach(btn => {
+          btn.setAttribute('data-active', btn.dataset.setPalette === chosen ? 'true' : 'false');
+        });
+        const mobSel = document.getElementById('select-palette-mobile');
+        if (mobSel) mobSel.value = chosen;
+      }
+
+      // =========================================================================
+      // 3. DOMAIN HELPERS
+      // =========================================================================
+
+      function getGarbageForDate(dateStr) {
+        const d = parseDateStr(dateStr);
+        const dow = d.getDay();
+        const nth = getNthWeekdayOfMonth(dateStr);
+        return state.garbageRules.filter(rule => {
+          const dayMatch = Array.isArray(rule.days) && rule.days.includes(dow);
+          const weekMatch = !Array.isArray(rule.weeks) || rule.weeks.length === 0 || rule.weeks.includes(nth);
+          return dayMatch && weekMatch;
+        });
+      }
+
+      function getHabitStreak(habitId, upToDate) {
+        let streak = 0;
+        let cursor = upToDate;
+        for (let i = 0; i < 365; i++) {
+          if (state.habitLogs[cursor] && state.habitLogs[cursor][habitId]) {
+            streak++;
+            cursor = addDays(cursor, -1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function getDayExpenseTotal(dateStr) {
+        return state.transactions
+          .filter(t => t.date === dateStr && t.type === 'expense')
+          .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+      }
+
+      function getDateColorStyle(dateStr) {
+        const dow = parseDateStr(dateStr).getDay();
+        if (dow === 0 || getHolidayName(dateStr)) return 'color: var(--wa-shu);';
+        if (dow === 6) return 'color: var(--wa-sat);';
+        return 'color: var(--wa-fg);';
+      }
+
+      function formatGarbageRuleSchedule(rule) {
+        const wLabels = (rule.days || []).map(d => WEEKDAYS_JP[d]).join('・');
+        const allWeeks = !rule.weeks || rule.weeks.length >= 5;
+        return allWeeks ? `毎週 ${wLabels}曜` : `第${rule.weeks.join('・')} ${wLabels}曜`;
+      }
+
+      // =========================================================================
+      // 4. A4 MONTHLY KAKEIBO PRINT REPORT GENERATOR
+      // =========================================================================
+
+      function buildPrintReportHTML(ym) {
+        const [year] = ym.split('-').map(Number);
+        const monthTx = state.transactions
+          .filter(t => t.date.startsWith(ym))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        const totalExpense = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const totalIncome = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const balance = totalIncome - totalExpense;
+        const budget = Number(state.settings.monthlyBudget || 160000);
+        const budgetDiff = budget - totalExpense;
+
+        const byCategory = {};
+        monthTx.filter(t => t.type === 'expense').forEach(t => {
+          byCategory[t.category] = (byCategory[t.category] || 0) + Number(t.amount || 0);
+        });
+        const catRows = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
+
+        return `
+          <div style="background:#FFFFFF; color:#1E1B18; padding:28px 32px; border-radius:8px; border:1px solid #DFD5C5; font-size:12px; line-height:1.6;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #2B4C65; padding-bottom:12px; margin-bottom:18px;">
+              <div>
+                <div style="font-size:11px; color:#6E655A; letter-spacing:0.12em;">日々の手帖 — 月間家計簿レポート</div>
+                <h1 style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-size:22px; font-weight:600; margin:4px 0 0 0; letter-spacing:0.06em;">
+                  ${formatJapaneseMonth(ym)} 収支報告書 <span style="font-size:13px; font-weight:400; color:#6E655A;">（${year}年）</span>
+                </h1>
+              </div>
+              <div style="text-align:right; color:#6E655A; font-size:11px;">
+                <div>出力日：${formatJapaneseDateFull(TODAY)}</div>
+                <div>明細件数：${monthTx.length}件</div>
+              </div>
+            </div>
+
+            <!-- Summary Boxes -->
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:20px;">
+              <div style="border:1px solid #DFD5C5; border-radius:6px; padding:10px 12px; background:#FAF7F2;">
+                <div style="color:#6E655A; font-size:11px;">今月の支出合計</div>
+                <div style="font-size:17px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums;">${formatYen(totalExpense)}</div>
+              </div>
+              <div style="border:1px solid #DFD5C5; border-radius:6px; padding:10px 12px; background:#FAF7F2;">
+                <div style="color:#6E655A; font-size:11px;">今月の収入合計</div>
+                <div style="font-size:17px; font-weight:700; color:#3A6649; margin-top:2px; font-variant-numeric:tabular-nums;">${formatYen(totalIncome)}</div>
+              </div>
+              <div style="border:1px solid #DFD5C5; border-radius:6px; padding:10px 12px; background:#FAF7F2;">
+                <div style="color:#6E655A; font-size:11px;">収支差額</div>
+                <div style="font-size:17px; font-weight:700; color:${balance >= 0 ? '#1E1B18' : '#C04438'}; margin-top:2px; font-variant-numeric:tabular-nums;">${balance >= 0 ? '+' : ''}${formatYen(balance)}</div>
+              </div>
+              <div style="border:1px solid #DFD5C5; border-radius:6px; padding:10px 12px; background:#FAF7F2;">
+                <div style="color:#6E655A; font-size:11px;">予算残高（予算 ${formatYen(budget)}）</div>
+                <div style="font-size:17px; font-weight:700; color:${budgetDiff >= 0 ? '#2B4C65' : '#C04438'}; margin-top:2px; font-variant-numeric:tabular-nums;">${formatYen(budgetDiff)}</div>
+              </div>
+            </div>
+
+            <!-- Category Summary -->
+            <h2 style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-size:14px; font-weight:600; border-left:3px solid #2B4C65; padding-left:8px; margin:0 0 10px 0;">
+              費目別 支出集計
+            </h2>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:22px; font-variant-numeric:tabular-nums;">
+              <thead>
+                <tr style="background:#F3ECE1; border-top:1px solid #CBBFA9; border-bottom:1px solid #CBBFA9;">
+                  <th style="text-align:left; padding:6px 10px;">費目</th>
+                  <th style="text-align:right; padding:6px 10px;">金額（税込）</th>
+                  <th style="text-align:right; padding:6px 10px;">構成比</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${catRows.length === 0
+                  ? `<tr><td colspan="3" style="padding:10px; text-align:center; color:#6E655A;">支出データがありません</td></tr>`
+                  : catRows.map(([cat, val]) => {
+                      const pct = totalExpense > 0 ? ((val / totalExpense) * 100).toFixed(1) : '0.0';
+                      return `
+                        <tr style="border-bottom:1px solid #EAE2D6;">
+                          <td style="padding:6px 10px;">${escapeHtml(cat)}</td>
+                          <td style="padding:6px 10px; text-align:right; font-weight:600;">${formatYen(val)}</td>
+                          <td style="padding:6px 10px; text-align:right; color:#6E655A;">${pct}%</td>
+                        </tr>
+                      `;
+                    }).join('')
+                }
+              </tbody>
+            </table>
+
+            <!-- Itemized Ledger -->
+            <h2 style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-size:14px; font-weight:600; border-left:3px solid #2B4C65; padding-left:8px; margin:0 0 10px 0;">
+              収支明細一覧
+            </h2>
+            <table style="width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;">
+              <thead>
+                <tr style="background:#F3ECE1; border-top:1px solid #CBBFA9; border-bottom:1px solid #CBBFA9;">
+                  <th style="text-align:left; padding:6px 8px;">日付</th>
+                  <th style="text-align:left; padding:6px 8px;">区分</th>
+                  <th style="text-align:left; padding:6px 8px;">費目</th>
+                  <th style="text-align:left; padding:6px 8px;">内容・お店・メモ</th>
+                  <th style="text-align:left; padding:6px 8px;">決済</th>
+                  <th style="text-align:right; padding:6px 8px;">金額</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${monthTx.length === 0
+                  ? `<tr><td colspan="6" style="padding:12px; text-align:center; color:#6E655A;">この月の記帳はありません</td></tr>`
+                  : monthTx.map(t => {
+                      const d = parseDateStr(t.date);
+                      return `
+                        <tr style="border-bottom:1px solid #EAE2D6;">
+                          <td style="padding:6px 8px; white-space:nowrap;">${d.getMonth() + 1}/${d.getDate()}（${WEEKDAYS_JP[d.getDay()]}）</td>
+                          <td style="padding:6px 8px; white-space:nowrap; color:${t.type === 'income' ? '#3A6649' : '#6E655A'};">${t.type === 'income' ? '収入' : '支出'}</td>
+                          <td style="padding:6px 8px; white-space:nowrap;">${escapeHtml(t.category)}</td>
+                          <td style="padding:6px 8px;">${escapeHtml(t.memo || '—')}</td>
+                          <td style="padding:6px 8px; white-space:nowrap; color:#6E655A;">${escapeHtml(t.payment)}</td>
+                          <td style="padding:6px 8px; text-align:right; font-weight:600; white-space:nowrap; color:${t.type === 'income' ? '#3A6649' : '#1E1B18'};">
+                            ${t.type === 'income' ? '+' : '-'}${formatYen(t.amount)}
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function openPrintPreview(ym) {
+        const html = buildPrintReportHTML(ym || ui.kakeiboMonth);
+        document.getElementById('print-preview-body').innerHTML = html;
+        document.getElementById('print-sheet').innerHTML = html;
+        const pm = document.getElementById('print-modal');
+        pm.classList.remove('hidden');
+        pm.classList.add('flex');
+      }
+
+      // =========================================================================
+      // 5. MAIN TAB RENDERERS
+      // =========================================================================
+
+      function renderHeader() {
+        const hw = document.getElementById('header-wareki');
+        if (hw) {
+          const rokuyo = getRokuyo(TODAY);
+          const hol = getHolidayName(TODAY);
+          const sai = getSaijiki(TODAY);
+          hw.textContent = `${formatJapaneseDateFull(TODAY)} ／ ${[rokuyo.name, hol, sai].filter(Boolean).join('・')}`;
+        }
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isActive = btn.dataset.tab === ui.activeTab;
+          btn.classList.toggle('tab-active', isActive);
+          btn.classList.toggle('tab-idle', !isActive);
+          btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 1: 今日の手帖 (Daily Planner + Diary + Habits + To-Do)
+      // -----------------------------------------------------------------------
+      function renderDailyView() {
+        const date = ui.selectedDate;
+        const dObj = parseDateStr(date);
+        const rokuyo = getRokuyo(date);
+        const holiday = getHolidayName(date);
+        const saijiki = getSaijiki(date);
+        const garbageToday = getGarbageForDate(date);
+        const daySchedules = state.schedules
+          .filter(s => s.date === date)
+          .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        const dayTodos = state.todos.filter(t => t.date === date);
+        const diary = state.diaries[date] || { weather: '', mood: '', highlight: '', body: '' };
+        const dayHabitLog = state.habitLogs[date] || {};
+        const daySpent = getDayExpenseTotal(date);
+        const isToday = date === TODAY;
+
+        const y = dObj.getFullYear(), m = dObj.getMonth() + 1, dd = dObj.getDate(), w = WEEKDAYS_JP[dObj.getDay()];
+
+        return `
+          <div class="space-y-4 sm:space-y-5">
+            <!-- Japanese Techo Date Masthead -->
+            <section class="rounded-xl wa-card p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 text-xs tabular" style="color: var(--wa-muted);">
+                    <span class="font-medium" style="color: var(--wa-fg);">${getWarekiYear(y, m, dd)}（${y}年）</span>
+                    <span>・</span>
+                    <span title="${escapeHtml(ROKUYO_HINTS[rokuyo.name] || '')}" class="hanko-tag px-2 py-0.5"
+                      style="${rokuyo.name === '大安' ? pillStyle('var(--wa-shu)') : 'border-color: var(--wa-border-strong); color: var(--wa-fg); background-color: var(--wa-soft);'}">
+                      ${rokuyo.name}
+                    </span>
+                    <span>${rokuyo.lunarText}</span>
+                    ${holiday ? `<span class="hanko-tag px-2 py-0.5 font-medium" style="${pillStyle('var(--wa-shu)')}">${escapeHtml(holiday)}</span>` : ''}
+                    ${saijiki ? `<span class="hanko-tag px-2 py-0.5" style="${pillStyle('var(--wa-matcha)')}">${escapeHtml(saijiki)}</span>` : ''}
+                    ${isToday ? `<span class="hanko-tag px-2 py-0.5 font-medium" style="${pillStyle('var(--wa-primary)')}">本日</span>` : ''}
+                  </div>
+                  <div class="flex items-baseline gap-3 flex-wrap">
+                    <h2 class="font-mincho text-2xl sm:text-3xl font-semibold tracking-wider tabular" style="${getDateColorStyle(date)}">
+                      ${m}月${dd}日<span class="text-lg sm:text-xl font-normal ml-1">（${w}）</span>
+                    </h2>
+                    <span class="text-xs" style="color: var(--wa-muted);">${escapeHtml(ROKUYO_HINTS[rokuyo.name] || '')}</span>
+                  </div>
+                </div>
+
+                <!-- Date Switcher -->
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button id="btn-prev-day" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost transition cursor-pointer">
+                    ← 前日
+                  </button>
+                  <input id="input-jump-date" type="date" value="${date}" aria-label="日付を選択"
+                    class="px-2.5 py-1.5 text-xs rounded-lg wa-input tabular" />
+                  <button id="btn-next-day" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost transition cursor-pointer">
+                    翌日 →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Daily Life Strip: Garbage + Quick Spend -->
+              <div class="mt-4 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs" style="border-top: 1px solid var(--wa-border);">
+                <div class="flex items-start sm:items-center gap-2 flex-wrap">
+                  <span class="font-medium shrink-0" style="color: var(--wa-muted);">本日のゴミ出し：</span>
+                  ${garbageToday.length > 0
+                    ? garbageToday.map(g => `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md" style="${pillStyle('var(--wa-matcha)')}">
+                          <span class="font-semibold">${escapeHtml(g.name)}</span>
+                          <span style="opacity:0.85;">（${escapeHtml(g.time)}）</span>
+                        </span>
+                      `).join('')
+                    : `<span style="color: var(--wa-muted);">本日の収集予定はありません</span>`
+                  }
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span style="color: var(--wa-muted);">本日の支出：<strong class="tabular" style="color: var(--wa-fg);">${formatYen(daySpent)}</strong></span>
+                  <button id="btn-goto-kakeibo-day" type="button"
+                    class="px-2.5 py-1 rounded-md wa-btn-ghost transition cursor-pointer font-medium" style="color: var(--wa-primary);">
+                    家計簿に記帳 →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2-Column Techo Spread -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+              <!-- LEFT COLUMN: Time-Axis Schedule + To-Do -->
+              <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+                <section class="rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-mincho text-base font-semibold tracking-wide">時間軸スケジュール</h3>
+                      <p class="text-xs" style="color: var(--wa-muted);">本日の予定（${daySchedules.length}件）</p>
+                    </div>
+                    <button id="btn-toggle-schedule-form" type="button"
+                      class="px-3 py-1.5 text-xs rounded-lg wa-btn-primary transition cursor-pointer font-medium">
+                      ${ui.showScheduleForm ? '閉じる' : '＋ 予定を追加'}
+                    </button>
+                  </div>
+
+                  ${ui.showScheduleForm ? `
+                    <form id="form-add-schedule" class="p-3.5 rounded-lg wa-subcard space-y-3">
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <label class="block text-xs space-y-1">
+                          <span style="color: var(--wa-muted);">開始時刻</span>
+                          <input name="start" type="time" value="10:00" required class="w-full px-2.5 py-1.5 rounded wa-input text-xs tabular" />
+                        </label>
+                        <label class="block text-xs space-y-1">
+                          <span style="color: var(--wa-muted);">終了時刻</span>
+                          <input name="end" type="time" value="11:00" class="w-full px-2.5 py-1.5 rounded wa-input text-xs tabular" />
+                        </label>
+                        <label class="block text-xs space-y-1 col-span-2 sm:col-span-1">
+                          <span style="color: var(--wa-muted);">区分</span>
+                          <select name="category" class="w-full px-2.5 py-1.5 rounded wa-input text-xs">
+                            ${SCHEDULE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                          </select>
+                        </label>
+                      </div>
+                      <label class="block text-xs space-y-1">
+                        <span style="color: var(--wa-muted);">予定内容</span>
+                        <input name="title" type="text" required placeholder="例：区役所で手続き、病院の予約、打ち合わせ"
+                          class="w-full px-2.5 py-1.5 rounded wa-input text-xs" />
+                      </label>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="block text-xs space-y-1">
+                          <span style="color: var(--wa-muted);">場所（任意）</span>
+                          <input name="location" type="text" placeholder="例：渋谷区役所、オンライン"
+                            class="w-full px-2.5 py-1.5 rounded wa-input text-xs" />
+                        </label>
+                        <label class="block text-xs space-y-1">
+                          <span style="color: var(--wa-muted);">持ち物・メモ（任意）</span>
+                          <input name="memo" type="text" placeholder="例：マイナンバーカード、印鑑"
+                            class="w-full px-2.5 py-1.5 rounded wa-input text-xs" />
+                        </label>
+                      </div>
+                      <div class="flex justify-end">
+                        <button type="submit" class="px-3.5 py-1.5 text-xs rounded-lg wa-btn-primary font-medium cursor-pointer">
+                          手帖に書き込む
+                        </button>
+                      </div>
+                    </form>
+                  ` : ''}
+
+                  ${daySchedules.length === 0 ? `
+                    <div class="py-8 text-center text-xs rounded-lg" style="color: var(--wa-muted); border: 1px dashed var(--wa-border-strong);">
+                      この日の予定はまだ登録されていません。
+                    </div>
+                  ` : `
+                    <div class="relative pl-3.5 space-y-2.5">
+                      <div class="absolute left-1 top-2 bottom-2 w-px" style="background-color: var(--wa-border-strong);"></div>
+                      ${daySchedules.map(item => {
+                        const catColor = SCHEDULE_CAT_COLOR[item.category] || 'var(--wa-primary)';
+                        return `
+                          <div class="relative pl-3 py-2.5 pr-3 rounded-lg wa-subcard flex items-start justify-between gap-3 ${item.done ? 'opacity-65' : ''}">
+                            <span class="absolute -left-[12px] top-3.5 w-2.5 h-2.5 rounded-full" style="background-color: ${item.done ? 'var(--wa-matcha)' : catColor}; border: 2px solid var(--wa-card);"></span>
+                            <div class="flex items-start gap-2.5 min-w-0">
+                              <input type="checkbox" data-toggle-schedule="${item.id}" ${item.done ? 'checked' : ''}
+                                aria-label="予定を完了にする"
+                                class="mt-0.5 cursor-pointer shrink-0" style="accent-color: var(--wa-primary);" />
+                              <div class="min-w-0 space-y-1">
+                                <div class="flex items-center flex-wrap gap-2 text-xs">
+                                  <span class="font-semibold tabular">${escapeHtml(item.start)}${item.end ? `〜${escapeHtml(item.end)}` : ''}</span>
+                                  <span class="px-2 py-0.5 rounded text-xs font-medium" style="${pillStyle(catColor)}">${escapeHtml(item.category)}</span>
+                                </div>
+                                <p class="text-sm font-medium break-words ${item.done ? 'line-through' : ''}" style="${item.done ? 'color: var(--wa-muted);' : ''}">${escapeHtml(item.title)}</p>
+                                ${(item.location || item.memo) ? `
+                                  <p class="text-xs break-words" style="color: var(--wa-muted);">
+                                    ${item.location ? `場所：${escapeHtml(item.location)}` : ''}${item.location && item.memo ? '　／　' : ''}${item.memo ? `メモ：${escapeHtml(item.memo)}` : ''}
+                                  </p>
+                                ` : ''}
+                              </div>
+                            </div>
+                            <button data-delete-schedule="${item.id}" type="button" title="削除"
+                              class="text-xs px-1.5 py-0.5 rounded cursor-pointer shrink-0 hover:underline" style="color: var(--wa-muted);">
+                              削除
+                            </button>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
+                </section>
+
+                <!-- Daily To-Do Card -->
+                <section class="rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-mincho text-base font-semibold tracking-wide">やることリスト（To-Do）</h3>
+                    <span class="text-xs tabular" style="color: var(--wa-muted);">
+                      完了 ${dayTodos.filter(t => t.done).length} / ${dayTodos.length}
+                    </span>
+                  </div>
+
+                  <form id="form-add-todo" class="flex gap-2">
+                    <input name="text" type="text" required placeholder="今日中に済ませたい用事を追加…"
+                      class="flex-1 min-w-0 px-3 py-1.5 text-xs rounded-lg wa-input" />
+                    <select name="priority" aria-label="優先度" class="px-2 py-1.5 text-xs rounded-lg wa-input">
+                      <option value="高">優先：高</option>
+                      <option value="中" selected>優先：中</option>
+                      <option value="低">優先：低</option>
+                    </select>
+                    <button type="submit" class="px-3 py-1.5 text-xs rounded-lg wa-btn-primary font-medium cursor-pointer shrink-0">
+                      追加
+                    </button>
+                  </form>
+
+                  ${dayTodos.length === 0 ? `
+                    <p class="text-xs py-3 text-center" style="color: var(--wa-muted);">この日のタスクはありません。</p>
+                  ` : `
+                    <div>
+                      ${dayTodos.map((t, i) => `
+                        <div class="py-2.5 flex items-center justify-between gap-2.5 text-xs" style="${i > 0 ? 'border-top: 1px solid var(--wa-border);' : ''}">
+                          <label class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+                            <input type="checkbox" data-toggle-todo="${t.id}" ${t.done ? 'checked' : ''} class="cursor-pointer shrink-0" style="accent-color: var(--wa-primary);" />
+                            <span class="break-words ${t.done ? 'line-through' : ''}" style="${t.done ? 'color: var(--wa-muted);' : ''}">${escapeHtml(t.text)}</span>
+                          </label>
+                          <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-1.5 py-0.5 rounded text-xs" style="${t.priority === '高' ? pillStyle('var(--wa-shu)') : 'background-color: var(--wa-soft); color: var(--wa-muted);'}">${escapeHtml(t.priority)}</span>
+                            <button data-delete-todo="${t.id}" type="button" class="cursor-pointer" style="color: var(--wa-muted);">×</button>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </section>
+              </div>
+
+              <!-- RIGHT COLUMN: Hobonichi Reflection Diary + Daily Habits -->
+              <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+                <section class="rounded-xl wa-card p-4 sm:p-5 space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-mincho text-base font-semibold tracking-wide">日々の振り返り・日記</h3>
+                      <p class="text-xs" style="color: var(--wa-muted);">入力内容は自動で保存されます</p>
+                    </div>
+                    <span id="diary-char-count" class="text-xs tabular" style="color: var(--wa-muted);">${(diary.body || '').length} 文字</span>
+                  </div>
+
+                  <!-- Weather & Mood -->
+                  <div class="space-y-2.5 text-xs">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                      <span class="w-11 shrink-0" style="color: var(--wa-muted);">天気</span>
+                      ${WEATHER_OPTIONS.map(wOpt => `
+                        <button type="button" data-set-weather="${wOpt.id}"
+                          class="px-2.5 py-1 rounded-md transition cursor-pointer ${diary.weather === wOpt.id ? 'wa-btn-primary font-medium' : 'wa-btn-ghost'}">
+                          <span class="mr-0.5">${wOpt.icon}</span>${wOpt.label}
+                        </button>
+                      `).join('')}
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5">
+                      <span class="w-11 shrink-0" style="color: var(--wa-muted);">気分</span>
+                      ${MOOD_OPTIONS.map(mood => `
+                        <button type="button" data-set-mood="${mood}"
+                          class="px-2.5 py-1 rounded-md transition cursor-pointer ${diary.mood === mood ? 'wa-btn-primary font-medium' : 'wa-btn-ghost'}">
+                          ${mood}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <label class="block space-y-1 text-xs">
+                    <span style="color: var(--wa-muted);">今日の一言・感謝メモ</span>
+                    <input id="input-diary-highlight" type="text" value="${escapeHtml(diary.highlight || '')}"
+                      placeholder="今日よかったこと、心に残ったひとことを書き留める…"
+                      class="w-full px-3 py-2 rounded-lg wa-input text-xs" />
+                  </label>
+
+                  <label class="block space-y-1 text-xs">
+                    <span style="color: var(--wa-muted);">方眼ノート（自由記入）</span>
+                    <textarea id="input-diary-body" rows="7"
+                      placeholder="今日の出来事、気づき、明日に向けてのメモなどを自由に書いてください…"
+                      class="techo-grid w-full p-3 rounded-lg wa-input text-sm leading-7 resize-y">${escapeHtml(diary.body || '')}</textarea>
+                  </label>
+                </section>
+
+                <!-- Daily Habits Tracker -->
+                <section class="rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-mincho text-base font-semibold tracking-wide">毎日の習慣チェック</h3>
+                      <p class="text-xs" style="color: var(--wa-muted);">続ける暮らしのリズム</p>
+                    </div>
+                    <span class="text-xs tabular font-medium" style="color: var(--wa-matcha);">
+                      達成 ${state.habits.filter(h => dayHabitLog[h.id]).length} / ${state.habits.length}
+                    </span>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${state.habits.map(h => {
+                      const checked = !!dayHabitLog[h.id];
+                      const streak = getHabitStreak(h.id, date);
+                      return `
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg wa-subcard text-xs">
+                          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                            <input type="checkbox" data-toggle-habit="${h.id}" ${checked ? 'checked' : ''} class="cursor-pointer shrink-0" style="accent-color: var(--wa-matcha);" />
+                            <span class="truncate ${checked ? 'font-medium' : ''}" style="${checked ? '' : 'color: var(--wa-muted);'}">${escapeHtml(h.name)}</span>
+                          </label>
+                          <div class="flex items-center gap-2 shrink-0">
+                            <span class="tabular text-xs font-medium px-2 py-0.5 rounded" style="${streak > 0 ? pillStyle('var(--wa-matcha)') : 'color: var(--wa-muted);'}">連続 ${streak}日</span>
+                            <button data-delete-habit="${h.id}" type="button" title="習慣を削除" class="cursor-pointer" style="color: var(--wa-muted);">×</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <form id="form-add-habit" class="flex gap-2 pt-1">
+                    <input name="name" type="text" required placeholder="新しい習慣を追加（例：日本語日記、ストレッチ）"
+                      class="flex-1 min-w-0 px-3 py-1.5 text-xs rounded-lg wa-input" />
+                    <button type="submit" class="px-3 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer shrink-0">
+                      追加
+                    </button>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 2: 月間カレンダー (Japanese Monthly Calendar)
+      // -----------------------------------------------------------------------
+      function renderCalendarView() {
+        const [year, month] = ui.calendarMonth.split('-').map(Number);
+        const firstDay = new Date(year, month - 1, 1);
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const mondayStart = state.settings.weekStartsMonday;
+        const startOffset = mondayStart ? (firstDay.getDay() + 6) % 7 : firstDay.getDay();
+        const weekdayHeaders = mondayStart ? ['月', '火', '水', '木', '金', '土', '日'] : ['日', '月', '火', '水', '木', '金', '土'];
+
+        const monthPrefix = ui.calendarMonth;
+        const monthSchedules = state.schedules.filter(s => s.date.startsWith(monthPrefix));
+        const monthExpense = state.transactions
+          .filter(t => t.date.startsWith(monthPrefix) && t.type === 'expense')
+          .reduce((s, t) => s + Number(t.amount || 0), 0);
+        const diaryDaysCount = Object.keys(state.diaries)
+          .filter(k => k.startsWith(monthPrefix) && ((state.diaries[k].body || '').trim() || (state.diaries[k].highlight || '').trim())).length;
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+          cells.push(`<div class="min-h-[84px] sm:min-h-[106px] p-1.5" style="background-color: var(--wa-soft); opacity:0.45; border-right:1px solid var(--wa-border); border-bottom:1px solid var(--wa-border);"></div>`);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${year}-${pad2(month)}-${pad2(day)}`;
+          const dow = new Date(year, month - 1, day).getDay();
+          const holiday = getHolidayName(dateStr);
+          const rokuyo = getRokuyo(dateStr);
+          const schedules = state.schedules.filter(s => s.date === dateStr);
+          const spent = getDayExpenseTotal(dateStr);
+          const hasDiary = state.diaries[dateStr] && ((state.diaries[dateStr].body || '').trim() || (state.diaries[dateStr].highlight || '').trim());
+          const garbage = getGarbageForDate(dateStr);
+          const isSelected = dateStr === ui.selectedDate;
+          const isToday = dateStr === TODAY;
+
+          let cellBg = 'var(--wa-card)';
+          if (isSelected) cellBg = 'color-mix(in srgb, var(--wa-primary) 12%, var(--wa-card))';
+          else if (dow === 0 || holiday) cellBg = 'color-mix(in srgb, var(--wa-shu) 4.5%, var(--wa-card))';
+          else if (dow === 6) cellBg = 'color-mix(in srgb, var(--wa-sat) 4.5%, var(--wa-card))';
+
+          const dayNumStyle = (dow === 0 || holiday) ? 'color: var(--wa-shu);' : dow === 6 ? 'color: var(--wa-sat);' : 'color: var(--wa-fg);';
+
+          cells.push(`
+            <button type="button" data-cal-select="${dateStr}"
+              class="min-h-[84px] sm:min-h-[106px] p-1.5 sm:p-2 text-left transition flex flex-col justify-between cursor-pointer"
+              style="background-color: ${cellBg}; border-right: 1px solid var(--wa-border); border-bottom: 1px solid var(--wa-border); ${isSelected ? 'box-shadow: inset 0 0 0 1.5px var(--wa-primary);' : ''}">
+              <div class="w-full space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs sm:text-sm font-semibold tabular ${isToday ? 'underline decoration-2 underline-offset-2' : ''}" style="${dayNumStyle}">${day}</span>
+                  ${state.settings.showRokuyo ? `<span class="text-xs hidden sm:inline" style="color: ${rokuyo.name === '大安' ? 'var(--wa-shu)' : 'var(--wa-muted)'};">${rokuyo.name}</span>` : ''}
+                </div>
+                ${holiday ? `<div class="text-xs truncate leading-tight font-medium" style="color: var(--wa-shu);" title="${escapeHtml(holiday)}">${escapeHtml(holiday)}</div>` : ''}
+                ${schedules.slice(0, 2).map(s => {
+                  const c = SCHEDULE_CAT_COLOR[s.category] || 'var(--wa-primary)';
+                  return `<div class="text-xs px-1.5 py-0.5 rounded truncate leading-tight" style="${pillStyle(c)}" title="${escapeHtml(s.start + ' ' + s.title)}">${escapeHtml(s.title)}</div>`;
+                }).join('')}
+                ${schedules.length > 2 ? `<div class="text-xs" style="color: var(--wa-muted);">他${schedules.length - 2}件</div>` : ''}
+              </div>
+              <div class="w-full pt-1 flex items-center justify-between gap-1 text-xs">
+                <div class="flex items-center gap-1 min-w-0">
+                  ${hasDiary ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--wa-primary);" title="日記あり"></span>` : ''}
+                  ${garbage.length > 0 ? `<span class="text-xs truncate hidden md:inline" style="color: var(--wa-matcha);" title="${escapeHtml(garbage.map(g => g.name).join('・'))}">${escapeHtml(garbage[0].name.slice(0, 3))}</span>` : ''}
+                </div>
+                ${spent > 0 ? `<span class="text-xs tabular truncate" style="color: var(--wa-muted);">${formatYen(spent)}</span>` : ''}
+              </div>
+            </button>
+          `);
+        }
+
+        const rem = (startOffset + daysInMonth) % 7;
+        if (rem !== 0) {
+          for (let i = 0; i < 7 - rem; i++) {
+            cells.push(`<div class="min-h-[84px] sm:min-h-[106px] p-1.5" style="background-color: var(--wa-soft); opacity:0.45; border-right:1px solid var(--wa-border); border-bottom:1px solid var(--wa-border);"></div>`);
+          }
+        }
+
+        const selSchedules = state.schedules.filter(s => s.date === ui.selectedDate).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        const selGarbage = getGarbageForDate(ui.selectedDate);
+        const selRokuyo = getRokuyo(ui.selectedDate);
+        const selHol = getHolidayName(ui.selectedDate);
+        const selDiary = state.diaries[ui.selectedDate];
+
+        return `
+          <div class="space-y-4 sm:space-y-5">
+            <section class="rounded-xl wa-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button id="btn-cal-prev" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">← 前月</button>
+                <h2 class="font-mincho text-lg sm:text-xl font-semibold tracking-wider tabular px-1">
+                  ${formatJapaneseMonth(ui.calendarMonth)}
+                  <span class="text-xs font-normal ml-1" style="color: var(--wa-muted);">（${year}年）</span>
+                </h2>
+                <button id="btn-cal-next" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">翌月 →</button>
+              </div>
+
+              <div class="flex items-center flex-wrap gap-3 text-xs" style="color: var(--wa-muted);">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="chk-monday-start" type="checkbox" ${mondayStart ? 'checked' : ''} class="cursor-pointer" style="accent-color: var(--wa-primary);" />
+                  月曜始まり
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="chk-show-rokuyo" type="checkbox" ${state.settings.showRokuyo ? 'checked' : ''} class="cursor-pointer" style="accent-color: var(--wa-primary);" />
+                  六曜を表示
+                </label>
+                <span class="hidden sm:inline" style="color: var(--wa-border-strong);">|</span>
+                <span>予定 <strong class="tabular" style="color: var(--wa-fg);">${monthSchedules.length}件</strong></span>
+                <span>日記 <strong class="tabular" style="color: var(--wa-fg);">${diaryDaysCount}日</strong></span>
+                <span>支出 <strong class="tabular" style="color: var(--wa-fg);">${formatYen(monthExpense)}</strong></span>
+              </div>
+            </section>
+
+            <section class="rounded-xl wa-card overflow-hidden">
+              <div class="overflow-x-auto">
+                <div class="min-w-[540px]">
+                  <div class="grid grid-cols-7" style="background-color: var(--wa-soft); border-bottom: 1px solid var(--wa-border);">
+                    ${weekdayHeaders.map(w => `
+                      <div class="py-2 text-center text-xs font-semibold" style="color: ${w === '日' ? 'var(--wa-shu)' : w === '土' ? 'var(--wa-sat)' : 'var(--wa-muted)'};">
+                        ${w}
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div class="grid grid-cols-7">
+                    ${cells.join('')}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="rounded-xl wa-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-mincho text-base font-semibold" style="${getDateColorStyle(ui.selectedDate)}">${formatJapaneseDateFull(ui.selectedDate)}</h3>
+                  <span class="hanko-tag px-2 py-0.5 text-xs" style="border-color: var(--wa-border-strong); background-color: var(--wa-soft);">${selRokuyo.name}</span>
+                  ${selHol ? `<span class="hanko-tag px-2 py-0.5 text-xs font-medium" style="${pillStyle('var(--wa-shu)')}">${escapeHtml(selHol)}</span>` : ''}
+                </div>
+                <p class="text-xs" style="color: var(--wa-muted);">
+                  予定 ${selSchedules.length}件 ／ 支出 ${formatYen(getDayExpenseTotal(ui.selectedDate))}
+                  ${selGarbage.length > 0 ? ` ／ ゴミ出し：${selGarbage.map(g => g.name).join('・')}` : ''}
+                </p>
+                ${selDiary && selDiary.highlight ? `<p class="text-xs truncate">「${escapeHtml(selDiary.highlight)}」</p>` : ''}
+              </div>
+              <button id="btn-open-selected-daily" type="button"
+                class="px-3.5 py-2 text-xs rounded-lg wa-btn-primary font-medium transition cursor-pointer shrink-0">
+                この日の手帖を開く →
+              </button>
+            </section>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 3: 家計簿 (Japanese Kakeibo + Receipt Scan + One-Click A4 Print)
+      // -----------------------------------------------------------------------
+      function renderKakeiboView() {
+        const ym = ui.kakeiboMonth;
+        const [year] = ym.split('-').map(Number);
+        const monthTx = state.transactions.filter(t => t.date.startsWith(ym));
+
+        const totalExpense = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const totalIncome = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const balance = totalIncome - totalExpense;
+        const budget = Number(state.settings.monthlyBudget || 160000);
+        const budgetRemain = budget - totalExpense;
+        const budgetPct = budget > 0 ? Math.min(100, Math.round((totalExpense / budget) * 100)) : 0;
+
+        const byCategory = {};
+        monthTx.filter(t => t.type === 'expense').forEach(t => {
+          byCategory[t.category] = (byCategory[t.category] || 0) + Number(t.amount || 0);
+        });
+        const catEntries = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
+
+        const byPillar = { needs: 0, wants: 0, culture: 0, unexpected: 0 };
+        monthTx.filter(t => t.type === 'expense').forEach(t => {
+          const k = t.kakeiboType || 'needs';
+          byPillar[k] = (byPillar[k] || 0) + Number(t.amount || 0);
+        });
+
+        const filteredTx = monthTx
+          .filter(t => ui.kakeiboFilterCat === 'すべて' || t.category === ui.kakeiboFilterCat)
+          .filter(t => ui.kakeiboFilterPay === 'すべて' || t.payment === ui.kakeiboFilterPay)
+          .filter(t => {
+            const q = ui.kakeiboSearch.trim().toLowerCase();
+            if (!q) return true;
+            return (t.memo || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q) || (t.payment || '').toLowerCase().includes(q);
+          })
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const chartColors = [
+          'var(--wa-chart-1)', 'var(--wa-chart-2)', 'var(--wa-chart-3)',
+          'var(--wa-chart-4)', 'var(--wa-chart-5)', 'var(--wa-chart-6)'
+        ];
+
+        const donutRadius = 46;
+        const donutCirc = 2 * Math.PI * donutRadius;
+        let offsetAccum = 0;
+        const donutSegments = catEntries.slice(0, 6).map(([cat, val], idx) => {
+          const ratio = totalExpense > 0 ? val / totalExpense : 0;
+          const dash = ratio * donutCirc;
+          const seg = `<circle cx="60" cy="60" r="${donutRadius}" fill="none" stroke="${chartColors[idx % chartColors.length]}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${(donutCirc - dash).toFixed(2)}" stroke-dashoffset="${(-offsetAccum).toFixed(2)}" />`;
+          offsetAccum += dash;
+          return seg;
+        }).join('');
+
+        const formCats = ui.kakeiboFormType === 'expense' ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+        const defaultFormDate = ui.selectedDate.startsWith(ym) ? ui.selectedDate : `${ym}-01`;
+
+        return `
+          <div class="space-y-4 sm:space-y-5">
+            <!-- Month Bar, Receipt Scan & One-Click Print -->
+            <section class="rounded-xl wa-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button id="btn-kb-prev" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">← 前月</button>
+                <h2 class="font-mincho text-lg sm:text-xl font-semibold tracking-wider tabular px-1">
+                  ${formatJapaneseMonth(ym)} 家計簿
+                  <span class="text-xs font-normal ml-1" style="color: var(--wa-muted);">（${year}年）</span>
+                </h2>
+                <button id="btn-kb-next" type="button" class="px-2.5 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">翌月 →</button>
+              </div>
+
+              <div class="flex items-center flex-wrap gap-2 text-xs">
+                <button id="btn-open-receipt-modal" type="button"
+                  class="px-3 py-1.5 rounded-lg wa-btn-ghost font-medium cursor-pointer" style="color: var(--wa-primary); border-color: color-mix(in srgb, var(--wa-primary) 40%, var(--wa-border));">
+                  レシート読取
+                </button>
+                <button id="btn-print-month-kb" type="button"
+                  class="px-3 py-1.5 rounded-lg wa-btn-primary font-medium cursor-pointer">
+                  今月を印刷（A4）
+                </button>
+                <form id="form-set-budget" class="flex items-center gap-1.5 pl-1">
+                  <label style="color: var(--wa-muted);">予算：</label>
+                  <input name="budget" type="number" min="0" step="1000" value="${budget}"
+                    class="w-24 px-2 py-1.5 rounded-lg wa-input text-xs tabular text-right" />
+                  <span style="color: var(--wa-muted);">円</span>
+                  <button type="submit" class="px-2 py-1.5 rounded-lg wa-btn-ghost cursor-pointer">更新</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- 4 KPI Cards -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl wa-card p-3.5 sm:p-4 space-y-1">
+                <p class="text-xs" style="color: var(--wa-muted);">今月の支出</p>
+                <p class="text-lg sm:text-xl font-semibold tabular">${formatYen(totalExpense)}</p>
+                <p class="text-xs tabular" style="color: var(--wa-muted);">予算消化率 ${budgetPct}%</p>
+              </div>
+              <div class="rounded-xl wa-card p-3.5 sm:p-4 space-y-1">
+                <p class="text-xs" style="color: var(--wa-muted);">今月の収入</p>
+                <p class="text-lg sm:text-xl font-semibold tabular" style="color: var(--wa-matcha);">${formatYen(totalIncome)}</p>
+                <p class="text-xs tabular" style="color: var(--wa-muted);">${monthTx.filter(t => t.type === 'income').length}件の入金</p>
+              </div>
+              <div class="rounded-xl wa-card p-3.5 sm:p-4 space-y-1">
+                <p class="text-xs" style="color: var(--wa-muted);">今月の収支</p>
+                <p class="text-lg sm:text-xl font-semibold tabular" style="color: ${balance >= 0 ? 'var(--wa-fg)' : 'var(--wa-shu)'};">${balance >= 0 ? '+' : ''}${formatYen(balance)}</p>
+                <p class="text-xs" style="color: var(--wa-muted);">収入 − 支出</p>
+              </div>
+              <div class="rounded-xl wa-card p-3.5 sm:p-4 space-y-1">
+                <p class="text-xs" style="color: var(--wa-muted);">予算残高</p>
+                <p class="text-lg sm:text-xl font-semibold tabular" style="color: ${budgetRemain >= 0 ? 'var(--wa-primary)' : 'var(--wa-shu)'};">${formatYen(budgetRemain)}</p>
+                <div class="w-full h-1.5 rounded-full overflow-hidden mt-1.5" style="background-color: var(--wa-soft);">
+                  <div class="h-full rounded-full" style="width:${budgetPct}%; background-color: ${budgetRemain >= 0 ? 'var(--wa-primary)' : 'var(--wa-shu)'};"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Entry Form + Category Analysis -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+              <section class="lg:col-span-5 rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-mincho text-base font-semibold">記帳する</h3>
+                  <div class="inline-flex rounded-lg p-0.5 text-xs" style="background-color: var(--wa-soft); border: 1px solid var(--wa-border);">
+                    <button type="button" data-kb-type="expense"
+                      class="px-3 py-1 rounded-md cursor-pointer transition ${ui.kakeiboFormType === 'expense' ? 'wa-btn-primary font-medium' : ''}"
+                      style="${ui.kakeiboFormType === 'expense' ? '' : 'color: var(--wa-muted);'}">
+                      支出
+                    </button>
+                    <button type="button" data-kb-type="income"
+                      class="px-3 py-1 rounded-md cursor-pointer transition ${ui.kakeiboFormType === 'income' ? 'wa-btn-primary font-medium' : ''}"
+                      style="${ui.kakeiboFormType === 'income' ? '' : 'color: var(--wa-muted);'}">
+                      収入
+                    </button>
+                  </div>
+                </div>
+
+                <form id="form-add-tx" class="space-y-3 text-xs">
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">日付</span>
+                      <input name="date" type="date" value="${defaultFormDate}" required class="w-full px-2.5 py-1.5 rounded-lg wa-input tabular" />
+                    </label>
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">金額（円）</span>
+                      <input name="amount" type="number" min="1" step="1" required placeholder="例：1280" class="w-full px-2.5 py-1.5 rounded-lg wa-input tabular text-right" />
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">費目</span>
+                      <select name="category" class="w-full px-2.5 py-1.5 rounded-lg wa-input">
+                        ${formCats.map(c => `<option value="${c}">${c}</option>`).join('')}
+                      </select>
+                    </label>
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">決済方法</span>
+                      <select name="payment" class="w-full px-2.5 py-1.5 rounded-lg wa-input">
+                        ${PAYMENT_METHODS.map(p => `<option value="${p}">${p}</option>`).join('')}
+                      </select>
+                    </label>
+                  </div>
+
+                  ${ui.kakeiboFormType === 'expense' ? `
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">家計簿4分類（Kakeibo）</span>
+                      <select name="kakeiboType" class="w-full px-2.5 py-1.5 rounded-lg wa-input">
+                        ${KAKEIBO_TYPES.map(k => `<option value="${k.id}">${k.label}</option>`).join('')}
+                      </select>
+                    </label>
+                  ` : ''}
+
+                  <label class="block space-y-1">
+                    <span style="color: var(--wa-muted);">品目・お店・メモ</span>
+                    <input name="memo" type="text" placeholder="例：スーパーで食材、コンビニ、電気代" class="w-full px-2.5 py-1.5 rounded-lg wa-input" />
+                  </label>
+
+                  <button type="submit" class="w-full py-2 rounded-lg wa-btn-primary font-medium transition cursor-pointer">
+                    家計簿に記録する
+                  </button>
+                </form>
+              </section>
+
+              <section class="lg:col-span-7 rounded-xl wa-card p-4 sm:p-5 space-y-4">
+                <h3 class="font-mincho text-base font-semibold">費目別の内訳</h3>
+
+                ${catEntries.length === 0 ? `
+                  <p class="text-xs py-8 text-center" style="color: var(--wa-muted);">この月の支出データはまだありません。</p>
+                ` : `
+                  <div class="flex flex-col sm:flex-row items-center gap-5">
+                    <div class="relative w-32 h-32 shrink-0">
+                      <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="費目別支出割合グラフ">
+                        <circle cx="60" cy="60" r="${donutRadius}" fill="none" stroke="var(--wa-soft)" stroke-width="14" />
+                        ${donutSegments}
+                      </svg>
+                      <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                        <span class="text-xs" style="color: var(--wa-muted);">支出計</span>
+                        <span class="text-xs font-semibold tabular">${formatYen(totalExpense)}</span>
+                      </div>
+                    </div>
+
+                    <div class="flex-1 w-full space-y-2 text-xs">
+                      ${catEntries.slice(0, 6).map(([cat, val], idx) => {
+                        const pct = totalExpense > 0 ? Math.round((val / totalExpense) * 100) : 0;
+                        const col = chartColors[idx % chartColors.length];
+                        return `
+                          <div class="space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${col}"></span>
+                                <span class="truncate">${escapeHtml(cat)}</span>
+                              </span>
+                              <span class="tabular shrink-0 font-medium">${formatYen(val)} <span style="color: var(--wa-muted); font-weight:400;">(${pct}%)</span></span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--wa-soft);">
+                              <div class="h-full rounded-full" style="width:${pct}%; background-color:${col};"></div>
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `}
+
+                <!-- Kakeibo 4 Pillars -->
+                <div class="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" style="border-top: 1px solid var(--wa-border);">
+                  ${KAKEIBO_TYPES.map(k => `
+                    <div class="p-2.5 rounded-lg wa-subcard space-y-0.5">
+                      <div class="flex items-center gap-1.5" style="color: var(--wa-muted);">
+                        <span class="w-2 h-2 rounded-full" style="background-color:${k.color};"></span>
+                        <span>${k.label}</span>
+                      </div>
+                      <div class="font-semibold tabular">${formatYen(byPillar[k.id] || 0)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            </div>
+
+            <!-- Transaction Ledger -->
+            <section class="rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <h3 class="font-mincho text-base font-semibold">収支明細（${filteredTx.length}件）</h3>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <select id="filter-kb-cat" aria-label="費目で絞り込み" class="px-2.5 py-1.5 rounded-lg wa-input">
+                    <option value="すべて">費目：すべて</option>
+                    ${[...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].map(c => `<option value="${c}" ${ui.kakeiboFilterCat === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                  <select id="filter-kb-pay" aria-label="決済方法で絞り込み" class="px-2.5 py-1.5 rounded-lg wa-input">
+                    <option value="すべて">決済：すべて</option>
+                    ${PAYMENT_METHODS.map(p => `<option value="${p}" ${ui.kakeiboFilterPay === p ? 'selected' : ''}>${p}</option>`).join('')}
+                  </select>
+                  <input id="filter-kb-search" type="search" value="${escapeHtml(ui.kakeiboSearch)}" placeholder="メモを検索…"
+                    class="w-36 sm:w-44 px-2.5 py-1.5 rounded-lg wa-input" />
+                </div>
+              </div>
+
+              ${filteredTx.length === 0 ? `
+                <p class="text-xs py-6 text-center" style="color: var(--wa-muted);">該当する明細はありません。</p>
+              ` : `
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs text-left border-collapse min-w-[540px]">
+                    <thead>
+                      <tr style="border-bottom: 1px solid var(--wa-border); color: var(--wa-muted);">
+                        <th class="py-2 pr-3 font-medium">日付</th>
+                        <th class="py-2 pr-3 font-medium">費目</th>
+                        <th class="py-2 pr-3 font-medium">内容・メモ</th>
+                        <th class="py-2 pr-3 font-medium">決済方法</th>
+                        <th class="py-2 pr-3 font-medium text-right">金額</th>
+                        <th class="py-2 font-medium text-right">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${filteredTx.map((t, i) => {
+                        const d = parseDateStr(t.date);
+                        const shortDate = `${d.getMonth() + 1}/${d.getDate()}（${WEEKDAYS_JP[d.getDay()]}）`;
+                        return `
+                          <tr style="${i > 0 ? 'border-top: 1px solid var(--wa-border);' : ''}">
+                            <td class="py-2.5 pr-3 tabular whitespace-nowrap">${shortDate}</td>
+                            <td class="py-2.5 pr-3 whitespace-nowrap">
+                              <span class="px-2 py-0.5 rounded" style="${t.type === 'income' ? pillStyle('var(--wa-matcha)') : 'background-color: var(--wa-soft); color: var(--wa-fg);'}">${escapeHtml(t.category)}</span>
+                            </td>
+                            <td class="py-2.5 pr-3 max-w-xs truncate" title="${escapeHtml(t.memo || '')}">${escapeHtml(t.memo || '—')}</td>
+                            <td class="py-2.5 pr-3 whitespace-nowrap" style="color: var(--wa-muted);">${escapeHtml(t.payment)}</td>
+                            <td class="py-2.5 pr-3 text-right font-semibold tabular whitespace-nowrap" style="color: ${t.type === 'income' ? 'var(--wa-matcha)' : 'var(--wa-fg)'};">
+                              ${t.type === 'income' ? '+' : '-'}${formatYen(t.amount)}
+                            </td>
+                            <td class="py-2.5 text-right whitespace-nowrap">
+                              <button type="button" data-delete-tx="${t.id}" class="cursor-pointer hover:underline" style="color: var(--wa-muted);">削除</button>
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+            </section>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 4: 暮らし管理 (Garbage Rules, Fixed Bills, Municipal/Clinic Admin)
+      // -----------------------------------------------------------------------
+      function renderKurashiView() {
+        const curYm = TODAY.slice(0, 7);
+        const next7Garbage = [];
+        for (let i = 0; i < 7; i++) {
+          const dStr = addDays(TODAY, i);
+          const dObj = parseDateStr(dStr);
+          next7Garbage.push({
+            dateStr: dStr,
+            label: `${dObj.getMonth() + 1}/${dObj.getDate()}（${WEEKDAYS_JP[dObj.getDay()]}）`,
+            isToday: i === 0,
+            rules: getGarbageForDate(dStr)
+          });
+        }
+        const totalFixed = state.fixedBills.reduce((s, b) => s + Number(b.amount || 0), 0);
+        const unpaidFixedCount = state.fixedBills.filter(b => !(b.paidMonths && b.paidMonths[curYm])).length;
+
+        return `
+          <div class="space-y-5">
+            <!-- Garbage Rules -->
+            <section class="rounded-xl wa-card p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h2 class="font-mincho text-base sm:text-lg font-semibold">ゴミ出しカレンダー（自治体ルール）</h2>
+                  <p class="text-xs" style="color: var(--wa-muted);">設定した分別ルールは「今日の手帖」と「月間カレンダー」に自動反映されます</p>
+                </div>
+                <button id="btn-toggle-garbage-form" type="button"
+                  class="px-3 py-1.5 text-xs rounded-lg wa-btn-primary font-medium cursor-pointer">
+                  ${ui.showGarbageForm ? '閉じる' : '＋ ルールを追加'}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
+                ${next7Garbage.map(day => `
+                  <div class="p-2.5 rounded-lg space-y-1.5"
+                    style="${day.isToday
+                      ? 'background-color: color-mix(in srgb, var(--wa-primary) 10%, var(--wa-card)); border: 1.5px solid var(--wa-primary);'
+                      : 'background-color: var(--wa-bg); border: 1px solid var(--wa-border);'}">
+                    <div class="font-medium tabular flex items-center justify-between">
+                      <span>${day.label}</span>
+                      ${day.isToday ? `<span class="font-semibold" style="color: var(--wa-primary);">今日</span>` : ''}
+                    </div>
+                    ${day.rules.length > 0
+                      ? day.rules.map(r => `<div class="px-1.5 py-0.5 rounded truncate font-medium" style="${pillStyle('var(--wa-matcha)')}" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</div>`).join('')
+                      : `<div style="color: var(--wa-muted);">収集なし</div>`
+                    }
+                  </div>
+                `).join('')}
+              </div>
+
+              ${ui.showGarbageForm ? `
+                <form id="form-add-garbage" class="p-3.5 rounded-lg wa-subcard space-y-3 text-xs">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">ごみの種類</span>
+                      <input name="name" type="text" required placeholder="例：粗大ごみ、小型家電、びん・缶" class="w-full px-2.5 py-1.5 rounded wa-input" />
+                    </label>
+                    <label class="block space-y-1">
+                      <span style="color: var(--wa-muted);">出す時間</span>
+                      <input name="time" type="text" value="朝8:00まで" class="w-full px-2.5 py-1.5 rounded wa-input" />
+                    </label>
+                  </div>
+                  <div class="space-y-1.5">
+                    <span class="block" style="color: var(--wa-muted);">収集曜日</span>
+                    <div class="flex flex-wrap gap-2">
+                      ${WEEKDAYS_JP.map((w, idx) => `
+                        <label class="inline-flex items-center gap-1 px-2 py-1 rounded wa-btn-ghost cursor-pointer">
+                          <input type="checkbox" name="days" value="${idx}" style="accent-color: var(--wa-primary);" />
+                          <span>${w}曜</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <span class="block" style="color: var(--wa-muted);">対象週（全選択で毎週）</span>
+                    <div class="flex flex-wrap gap-2">
+                      ${[1, 2, 3, 4, 5].map(wk => `
+                        <label class="inline-flex items-center gap-1 px-2 py-1 rounded wa-btn-ghost cursor-pointer">
+                          <input type="checkbox" name="weeks" value="${wk}" checked style="accent-color: var(--wa-primary);" />
+                          <span>第${wk}週</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <label class="block space-y-1">
+                    <span style="color: var(--wa-muted);">分別メモ（任意）</span>
+                    <input name="memo" type="text" placeholder="例：指定袋を使用・洗って出す" class="w-full px-2.5 py-1.5 rounded wa-input" />
+                  </label>
+                  <div class="flex justify-end">
+                    <button type="submit" class="px-3.5 py-1.5 rounded-lg wa-btn-primary font-medium cursor-pointer">登録する</button>
+                  </div>
+                </form>
+              ` : ''}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                ${state.garbageRules.map(rule => `
+                  <div class="p-3 rounded-lg wa-subcard flex items-start justify-between gap-2">
+                    <div class="space-y-1 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-semibold">${escapeHtml(rule.name)}</span>
+                        <span class="px-2 py-0.5 rounded font-medium" style="${pillStyle('var(--wa-primary)')}">${escapeHtml(formatGarbageRuleSchedule(rule))}</span>
+                        <span style="color: var(--wa-muted);">${escapeHtml(rule.time)}</span>
+                      </div>
+                      ${rule.memo ? `<p style="color: var(--wa-muted);">${escapeHtml(rule.memo)}</p>` : ''}
+                    </div>
+                    <button type="button" data-delete-garbage="${rule.id}" class="shrink-0 cursor-pointer hover:underline" style="color: var(--wa-muted);">削除</button>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Fixed Bills + Procedures -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <section class="lg:col-span-6 rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-mincho text-base font-semibold">固定費・公共料金チェック</h2>
+                    <p class="text-xs tabular" style="color: var(--wa-muted);">
+                      ${formatJapaneseMonth(curYm)}：合計 ${formatYen(totalFixed)}（未払い ${unpaidFixedCount}件）
+                    </p>
+                  </div>
+                  <button id="btn-toggle-bill-form" type="button" class="px-3 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">
+                    ${ui.showBillForm ? '閉じる' : '＋ 追加'}
+                  </button>
+                </div>
+
+                ${ui.showBillForm ? `
+                  <form id="form-add-bill" class="p-3 rounded-lg wa-subcard space-y-2.5 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                      <input name="name" type="text" required placeholder="項目（例：住民税、定期券）" class="px-2.5 py-1.5 rounded wa-input" />
+                      <input name="amount" type="number" min="1" required placeholder="目安金額（円）" class="px-2.5 py-1.5 rounded wa-input tabular text-right" />
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <input name="dueDay" type="text" required placeholder="支払日（例：毎月27日）" class="px-2.5 py-1.5 rounded wa-input" />
+                      <select name="category" class="px-2 py-1.5 rounded wa-input">
+                        ${EXPENSE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                      </select>
+                      <select name="payment" class="px-2 py-1.5 rounded wa-input">
+                        ${PAYMENT_METHODS.map(p => `<option value="${p}">${p}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="flex justify-end">
+                      <button type="submit" class="px-3 py-1.5 rounded-lg wa-btn-primary cursor-pointer">登録</button>
+                    </div>
+                  </form>
+                ` : ''}
+
+                <div class="space-y-2 text-xs">
+                  ${state.fixedBills.map(b => {
+                    const paid = !!(b.paidMonths && b.paidMonths[curYm]);
+                    return `
+                      <div class="p-3 rounded-lg wa-subcard flex items-center justify-between gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                          <input type="checkbox" data-toggle-bill="${b.id}" ${paid ? 'checked' : ''} class="mt-0.5 cursor-pointer shrink-0" style="accent-color: var(--wa-matcha);" />
+                          <div class="min-w-0 space-y-0.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <span class="font-medium ${paid ? 'line-through' : ''}" style="${paid ? 'color: var(--wa-muted);' : ''}">${escapeHtml(b.name)}</span>
+                              <span style="color: var(--wa-muted);">${escapeHtml(b.dueDay)}</span>
+                            </div>
+                            <div style="color: var(--wa-muted);">${escapeHtml(b.category)} ／ ${escapeHtml(b.payment)}</div>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <span class="font-semibold tabular">${formatYen(b.amount)}</span>
+                          <button type="button" data-bill-to-kb="${b.id}" title="今月の家計簿に記帳"
+                            class="px-2 py-1 rounded wa-btn-ghost font-medium cursor-pointer" style="color: var(--wa-primary);">
+                            記帳
+                          </button>
+                          <button type="button" data-delete-bill="${b.id}" class="cursor-pointer" style="color: var(--wa-muted);">×</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+
+              <section class="lg:col-span-6 rounded-xl wa-card p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-mincho text-base font-semibold">役所・病院・手続きメモ</h2>
+                    <p class="text-xs" style="color: var(--wa-muted);">期限・持ち物・予約状況を整理</p>
+                  </div>
+                  <button id="btn-toggle-proc-form" type="button" class="px-3 py-1.5 text-xs rounded-lg wa-btn-ghost cursor-pointer">
+                    ${ui.showProcForm ? '閉じる' : '＋ 追加'}
+                  </button>
+                </div>
+
+                ${ui.showProcForm ? `
+                  <form id="form-add-proc" class="p-3 rounded-lg wa-subcard space-y-2.5 text-xs">
+                    <input name="title" type="text" required placeholder="手続き・予約名（例：免許更新、健康診断、転居届）" class="w-full px-2.5 py-1.5 rounded wa-input" />
+                    <div class="grid grid-cols-3 gap-2">
+                      <select name="kind" class="px-2 py-1.5 rounded wa-input">
+                        <option value="役所・税務">役所・税務</option>
+                        <option value="病院・健康">病院・健康</option>
+                        <option value="更新・契約">更新・契約</option>
+                        <option value="宅配・その他">宅配・その他</option>
+                      </select>
+                      <input name="dueDate" type="date" value="${TODAY}" required class="px-2 py-1.5 rounded wa-input tabular" />
+                      <select name="status" class="px-2 py-1.5 rounded wa-input">
+                        <option value="未着手">未着手</option>
+                        <option value="予約済">予約済</option>
+                        <option value="完了">完了</option>
+                      </select>
+                    </div>
+                    <input name="memo" type="text" placeholder="持ち物・メモ（例：マイナ保険証、印鑑、手数料）" class="w-full px-2.5 py-1.5 rounded wa-input" />
+                    <div class="flex justify-end">
+                      <button type="submit" class="px-3 py-1.5 rounded-lg wa-btn-primary cursor-pointer">登録</button>
+                    </div>
+                  </form>
+                ` : ''}
+
+                <div class="space-y-2.5 text-xs">
+                  ${state.procedures.length === 0 ? `
+                    <p class="py-4 text-center" style="color: var(--wa-muted);">登録されている手続きはありません。</p>
+                  ` : state.procedures.map(p => {
+                    const stColor = p.status === '完了' ? 'var(--wa-matcha)' : p.status === '予約済' ? 'var(--wa-primary)' : 'var(--wa-amber)';
+                    return `
+                      <div class="p-3 rounded-lg wa-subcard space-y-1.5 ${p.status === '完了' ? 'opacity-65' : ''}">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="space-y-0.5 min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-1.5 py-0.5 rounded" style="background-color: var(--wa-soft); color: var(--wa-fg);">${escapeHtml(p.kind)}</span>
+                              <span class="font-semibold ${p.status === '完了' ? 'line-through' : ''}">${escapeHtml(p.title)}</span>
+                            </div>
+                            <p class="tabular" style="color: var(--wa-muted);">期限・予定日：${p.dueDate ? formatJapaneseDateFull(p.dueDate) : '未定'}</p>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-cycle-proc="${p.id}" class="px-2 py-0.5 rounded font-medium cursor-pointer" style="${pillStyle(stColor)}" title="クリックで状態を切替">
+                              ${escapeHtml(p.status)}
+                            </button>
+                            <button type="button" data-delete-proc="${p.id}" class="cursor-pointer" style="color: var(--wa-muted);">×</button>
+                          </div>
+                        </div>
+                        ${p.memo ? `<p style="color: var(--wa-muted);">持ち物・メモ：${escapeHtml(p.memo)}</p>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 6. MAIN RENDER & DYNAMIC EVENTS
+      // =========================================================================
+
+      function render() {
+        applyPalette(state.settings.palette);
+        renderHeader();
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        if (ui.activeTab === 'daily') main.innerHTML = renderDailyView();
+        else if (ui.activeTab === 'calendar') main.innerHTML = renderCalendarView();
+        else if (ui.activeTab === 'kakeibo') main.innerHTML = renderKakeiboView();
+        else if (ui.activeTab === 'kurashi') main.innerHTML = renderKurashiView();
+        bindDynamicEvents();
+      }
+
+      function bindDynamicEvents() {
+        // Daily
+        const btnPrevDay = document.getElementById('btn-prev-day');
+        if (btnPrevDay) btnPrevDay.onclick = () => { ui.selectedDate = addDays(ui.selectedDate, -1); render(); };
+        const btnNextDay = document.getElementById('btn-next-day');
+        if (btnNextDay) btnNextDay.onclick = () => { ui.selectedDate = addDays(ui.selectedDate, 1); render(); };
+        const inputJumpDate = document.getElementById('input-jump-date');
+        if (inputJumpDate) inputJumpDate.onchange = (e) => { if (e.target.value) { ui.selectedDate = e.target.value; render(); } };
+        const btnGotoKb = document.getElementById('btn-goto-kakeibo-day');
+        if (btnGotoKb) btnGotoKb.onclick = () => { ui.kakeiboMonth = ui.selectedDate.slice(0, 7); ui.activeTab = 'kakeibo'; render(); };
+        const btnToggleSched = document.getElementById('btn-toggle-schedule-form');
+        if (btnToggleSched) btnToggleSched.onclick = () => { ui.showScheduleForm = !ui.showScheduleForm; render(); };
+
+        const formAddSched = document.getElementById('form-add-schedule');
+        if (formAddSched) formAddSched.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddSched);
+          state.schedules.push({
+            id: uid(), date: ui.selectedDate, start: fd.get('start') || '09:00', end: fd.get('end') || '',
+            category: fd.get('category') || '用事', title: String(fd.get('title') || '').trim(),
+            location: String(fd.get('location') || '').trim(), memo: String(fd.get('memo') || '').trim(), done: false
+          });
+          ui.showScheduleForm = false; saveState(); showToast('予定を手帖に追加しました'); render();
+        };
+        document.querySelectorAll('[data-toggle-schedule]').forEach(el => {
+          el.onchange = () => {
+            const item = state.schedules.find(s => s.id === el.dataset.toggleSchedule);
+            if (item) { item.done = el.checked; saveState(); render(); }
+          };
+        });
+        document.querySelectorAll('[data-delete-schedule]').forEach(el => {
+          el.onclick = () => {
+            state.schedules = state.schedules.filter(s => s.id !== el.dataset.deleteSchedule);
+            saveState(); showToast('予定を削除しました'); render();
+          };
+        });
+
+        const formAddTodo = document.getElementById('form-add-todo');
+        if (formAddTodo) formAddTodo.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddTodo);
+          const text = String(fd.get('text') || '').trim();
+          if (!text) return;
+          state.todos.push({ id: uid(), date: ui.selectedDate, text, priority: fd.get('priority') || '中', done: false });
+          saveState(); render();
+        };
+        document.querySelectorAll('[data-toggle-todo]').forEach(el => {
+          el.onchange = () => {
+            const item = state.todos.find(t => t.id === el.dataset.toggleTodo);
+            if (item) { item.done = el.checked; saveState(); render(); }
+          };
+        });
+        document.querySelectorAll('[data-delete-todo]').forEach(el => {
+          el.onclick = () => { state.todos = state.todos.filter(t => t.id !== el.dataset.deleteTodo); saveState(); render(); };
+        });
+
+        function ensureDiary(date) {
+          if (!state.diaries[date]) state.diaries[date] = { weather: '', mood: '', highlight: '', body: '' };
+          return state.diaries[date];
+        }
+        document.querySelectorAll('[data-set-weather]').forEach(el => {
+          el.onclick = () => {
+            const d = ensureDiary(ui.selectedDate);
+            d.weather = d.weather === el.dataset.setWeather ? '' : el.dataset.setWeather;
+            saveState(); render();
+          };
+        });
+        document.querySelectorAll('[data-set-mood]').forEach(el => {
+          el.onclick = () => {
+            const d = ensureDiary(ui.selectedDate);
+            d.mood = d.mood === el.dataset.setMood ? '' : el.dataset.setMood;
+            saveState(); render();
+          };
+        });
+        const inputHighlight = document.getElementById('input-diary-highlight');
+        if (inputHighlight) inputHighlight.oninput = (e) => { ensureDiary(ui.selectedDate).highlight = e.target.value; saveState(); };
+        const inputDiaryBody = document.getElementById('input-diary-body');
+        if (inputDiaryBody) inputDiaryBody.oninput = (e) => {
+          ensureDiary(ui.selectedDate).body = e.target.value;
+          const cnt = document.getElementById('diary-char-count');
+          if (cnt) cnt.textContent = `${e.target.value.length} 文字`;
+          saveState();
+        };
+
+        document.querySelectorAll('[data-toggle-habit]').forEach(el => {
+          el.onchange = () => {
+            if (!state.habitLogs[ui.selectedDate]) state.habitLogs[ui.selectedDate] = {};
+            state.habitLogs[ui.selectedDate][el.dataset.toggleHabit] = el.checked;
+            saveState(); render();
+          };
+        });
+        document.querySelectorAll('[data-delete-habit]').forEach(el => {
+          el.onclick = () => { state.habits = state.habits.filter(h => h.id !== el.dataset.deleteHabit); saveState(); render(); };
+        });
+        const formAddHabit = document.getElementById('form-add-habit');
+        if (formAddHabit) formAddHabit.onsubmit = (e) => {
+          e.preventDefault();
+          const name = String(new FormData(formAddHabit).get('name') || '').trim();
+          if (!name) return;
+          state.habits.push({ id: uid(), name }); saveState(); render();
+        };
+
+        // Calendar
+        const shiftMonth = (ymStr, delta) => {
+          const [y, m] = ymStr.split('-').map(Number);
+          const d = new Date(y, m - 1 + delta, 1);
+          return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+        };
+        const btnCalPrev = document.getElementById('btn-cal-prev');
+        if (btnCalPrev) btnCalPrev.onclick = () => { ui.calendarMonth = shiftMonth(ui.calendarMonth, -1); render(); };
+        const btnCalNext = document.getElementById('btn-cal-next');
+        if (btnCalNext) btnCalNext.onclick = () => { ui.calendarMonth = shiftMonth(ui.calendarMonth, 1); render(); };
+        const chkMon = document.getElementById('chk-monday-start');
+        if (chkMon) chkMon.onchange = () => { state.settings.weekStartsMonday = chkMon.checked; saveState(); render(); };
+        const chkRok = document.getElementById('chk-show-rokuyo');
+        if (chkRok) chkRok.onchange = () => { state.settings.showRokuyo = chkRok.checked; saveState(); render(); };
+        document.querySelectorAll('[data-cal-select]').forEach(el => {
+          el.onclick = () => { ui.selectedDate = el.dataset.calSelect; render(); };
+        });
+        const btnOpenDaily = document.getElementById('btn-open-selected-daily');
+        if (btnOpenDaily) btnOpenDaily.onclick = () => { ui.activeTab = 'daily'; render(); };
+
+        // Kakeibo
+        const btnKbPrev = document.getElementById('btn-kb-prev');
+        if (btnKbPrev) btnKbPrev.onclick = () => { ui.kakeiboMonth = shiftMonth(ui.kakeiboMonth, -1); render(); };
+        const btnKbNext = document.getElementById('btn-kb-next');
+        if (btnKbNext) btnKbNext.onclick = () => { ui.kakeiboMonth = shiftMonth(ui.kakeiboMonth, 1); render(); };
+        const btnPrintMonthKb = document.getElementById('btn-print-month-kb');
+        if (btnPrintMonthKb) btnPrintMonthKb.onclick = () => openPrintPreview(ui.kakeiboMonth);
+        const btnOpenRcpt = document.getElementById('btn-open-receipt-modal');
+        if (btnOpenRcpt) btnOpenRcpt.onclick = () => openReceiptModal();
+
+        const formBudget = document.getElementById('form-set-budget');
+        if (formBudget) formBudget.onsubmit = (e) => {
+          e.preventDefault();
+          state.settings.monthlyBudget = Math.max(0, Number(new FormData(formBudget).get('budget') || 0));
+          saveState(); showToast('月間予算を更新しました'); render();
+        };
+        document.querySelectorAll('[data-kb-type]').forEach(el => {
+          el.onclick = () => { ui.kakeiboFormType = el.dataset.kbType; render(); };
+        });
+        const formAddTx = document.getElementById('form-add-tx');
+        if (formAddTx) formAddTx.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddTx);
+          const amount = Number(fd.get('amount') || 0);
+          if (amount <= 0) return;
+          const dateVal = String(fd.get('date') || TODAY);
+          state.transactions.push({
+            id: uid(), date: dateVal, type: ui.kakeiboFormType,
+            category: String(fd.get('category') || '食費'), amount,
+            payment: String(fd.get('payment') || '現金'),
+            kakeiboType: String(fd.get('kakeiboType') || 'needs'),
+            memo: String(fd.get('memo') || '').trim()
+          });
+          ui.kakeiboMonth = dateVal.slice(0, 7);
+          saveState(); showToast(`家計簿に ${formatYen(amount)} を記帳しました`); render();
+        };
+        const filterCat = document.getElementById('filter-kb-cat');
+        if (filterCat) filterCat.onchange = () => { ui.kakeiboFilterCat = filterCat.value; render(); };
+        const filterPay = document.getElementById('filter-kb-pay');
+        if (filterPay) filterPay.onchange = () => { ui.kakeiboFilterPay = filterPay.value; render(); };
+        const filterSearch = document.getElementById('filter-kb-search');
+        if (filterSearch) filterSearch.oninput = () => {
+          ui.kakeiboSearch = filterSearch.value;
+          const pos = filterSearch.selectionStart;
+          render();
+          const nextEl = document.getElementById('filter-kb-search');
+          if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(pos, pos); }
+        };
+        document.querySelectorAll('[data-delete-tx]').forEach(el => {
+          el.onclick = () => {
+            state.transactions = state.transactions.filter(t => t.id !== el.dataset.deleteTx);
+            saveState(); showToast('明細を削除しました'); render();
+          };
+        });
+
+        // Kurashi
+        const btnToggleG = document.getElementById('btn-toggle-garbage-form');
+        if (btnToggleG) btnToggleG.onclick = () => { ui.showGarbageForm = !ui.showGarbageForm; render(); };
+        const formAddG = document.getElementById('form-add-garbage');
+        if (formAddG) formAddG.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddG);
+          const days = fd.getAll('days').map(Number);
+          const weeks = fd.getAll('weeks').map(Number);
+          if (days.length === 0) { showToast('収集曜日を1つ以上選んでください'); return; }
+          state.garbageRules.push({
+            id: uid(), name: String(fd.get('name') || '').trim(), days,
+            weeks: weeks.length > 0 ? weeks : [1, 2, 3, 4, 5],
+            time: String(fd.get('time') || '朝8:00まで').trim(),
+            memo: String(fd.get('memo') || '').trim()
+          });
+          ui.showGarbageForm = false; saveState(); showToast('ゴミ出しルールを追加しました'); render();
+        };
+        document.querySelectorAll('[data-delete-garbage]').forEach(el => {
+          el.onclick = () => { state.garbageRules = state.garbageRules.filter(g => g.id !== el.dataset.deleteGarbage); saveState(); render(); };
+        });
+
+        const btnToggleBill = document.getElementById('btn-toggle-bill-form');
+        if (btnToggleBill) btnToggleBill.onclick = () => { ui.showBillForm = !ui.showBillForm; render(); };
+        const formAddBill = document.getElementById('form-add-bill');
+        if (formAddBill) formAddBill.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddBill);
+          state.fixedBills.push({
+            id: uid(), name: String(fd.get('name') || '').trim(), amount: Number(fd.get('amount') || 0),
+            dueDay: String(fd.get('dueDay') || '').trim(), category: String(fd.get('category') || '水道光熱費'),
+            payment: String(fd.get('payment') || '口座振替'), paidMonths: {}
+          });
+          ui.showBillForm = false; saveState(); showToast('固定費項目を追加しました'); render();
+        };
+        document.querySelectorAll('[data-toggle-bill]').forEach(el => {
+          el.onchange = () => {
+            const curYm = TODAY.slice(0, 7);
+            const bill = state.fixedBills.find(b => b.id === el.dataset.toggleBill);
+            if (bill) {
+              if (!bill.paidMonths) bill.paidMonths = {};
+              bill.paidMonths[curYm] = el.checked;
+              saveState(); render();
+            }
+          };
+        });
+        document.querySelectorAll('[data-bill-to-kb]').forEach(el => {
+          el.onclick = () => {
+            const bill = state.fixedBills.find(b => b.id === el.dataset.billToKb);
+            if (!bill) return;
+            const curYm = TODAY.slice(0, 7);
+            state.transactions.push({
+              id: uid(), date: TODAY, type: 'expense', category: bill.category,
+              amount: Number(bill.amount || 0), payment: bill.payment, kakeiboType: 'needs',
+              memo: `${bill.name}（固定費より記帳）`
+            });
+            if (!bill.paidMonths) bill.paidMonths = {};
+            bill.paidMonths[curYm] = true;
+            saveState(); showToast(`「${bill.name}」を家計簿に記帳しました`); render();
+          };
+        });
+        document.querySelectorAll('[data-delete-bill]').forEach(el => {
+          el.onclick = () => { state.fixedBills = state.fixedBills.filter(b => b.id !== el.dataset.deleteBill); saveState(); render(); };
+        });
+
+        const btnToggleProc = document.getElementById('btn-toggle-proc-form');
+        if (btnToggleProc) btnToggleProc.onclick = () => { ui.showProcForm = !ui.showProcForm; render(); };
+        const formAddProc = document.getElementById('form-add-proc');
+        if (formAddProc) formAddProc.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(formAddProc);
+          state.procedures.push({
+            id: uid(), title: String(fd.get('title') || '').trim(), kind: String(fd.get('kind') || '役所・税務'),
+            dueDate: String(fd.get('dueDate') || TODAY), status: String(fd.get('status') || '未着手'),
+            memo: String(fd.get('memo') || '').trim()
+          });
+          ui.showProcForm = false; saveState(); showToast('手続きメモを登録しました'); render();
+        };
+        document.querySelectorAll('[data-cycle-proc]').forEach(el => {
+          el.onclick = () => {
+            const order = ['未着手', '予約済', '完了'];
+            const proc = state.procedures.find(p => p.id === el.dataset.cycleProc);
+            if (proc) { proc.status = order[(order.indexOf(proc.status) + 1) % order.length]; saveState(); render(); }
+          };
+        });
+        document.querySelectorAll('[data-delete-proc]').forEach(el => {
+          el.onclick = () => { state.procedures = state.procedures.filter(p => p.id !== el.dataset.deleteProc); saveState(); render(); };
+        });
+      }
+
+      // =========================================================================
+      // 7. RECEIPT MODAL LOGIC (撮影・画像プレビュー・見本読取)
+      // =========================================================================
+
+      const receiptModal = document.getElementById('receipt-modal');
+      function populateReceiptSelects() {
+        const catSel = document.getElementById('rcpt-category');
+        const paySel = document.getElementById('rcpt-payment');
+        if (catSel && catSel.options.length === 0) {
+          EXPENSE_CATEGORIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); });
+        }
+        if (paySel && paySel.options.length === 0) {
+          PAYMENT_METHODS.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; paySel.appendChild(o); });
+        }
+      }
+
+      function openReceiptModal() {
+        populateReceiptSelects();
+        document.getElementById('rcpt-date').value = TODAY;
+        document.getElementById('rcpt-amount').value = '';
+        document.getElementById('rcpt-memo').value = '';
+        document.getElementById('receipt-image-wrap').classList.add('hidden');
+        receiptModal.classList.remove('hidden');
+        receiptModal.classList.add('flex');
+      }
+
+      function closeReceiptModal() {
+        receiptModal.classList.add('hidden');
+        receiptModal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-close-receipt-modal').addEventListener('click', closeReceiptModal);
+      receiptModal.addEventListener('click', (e) => { if (e.target === receiptModal) closeReceiptModal(); });
+
+      document.getElementById('input-receipt-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = document.getElementById('receipt-preview-img');
+          img.src = String(reader.result);
+          document.getElementById('receipt-image-wrap').classList.remove('hidden');
+          document.getElementById('rcpt-date').value = TODAY;
+          if (!document.getElementById('rcpt-memo').value) {
+            document.getElementById('rcpt-memo').value = `レシート読取（${file.name.replace(/\.[^.]+$/, '')}）`;
+          }
+          showToast('レシート画像を読み込みました（金額を確認して記帳してください）');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      const SAMPLE_RECEIPTS = {
+        seven: { date: TODAY, amount: 648, category: '食費', payment: 'Suica・交通系IC', memo: 'セブン-イレブン（おにぎり・お茶／軽減税率8%）' },
+        life: { date: TODAY, amount: 2380, category: '食費', payment: 'PayPay・QR決済', memo: 'スーパーライフ（野菜・魚・牛乳／税込8%）' },
+        matsukiyo: { date: TODAY, amount: 1540, category: '日用品', payment: 'クレジットカード', memo: 'マツモトキヨシ（洗剤・マスク／税込10%）' }
+      };
+
+      document.querySelectorAll('[data-sample-receipt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = SAMPLE_RECEIPTS[btn.dataset.sampleReceipt];
+          if (!s) return;
+          document.getElementById('rcpt-date').value = s.date;
+          document.getElementById('rcpt-amount').value = s.amount;
+          document.getElementById('rcpt-category').value = s.category;
+          document.getElementById('rcpt-payment').value = s.payment;
+          document.getElementById('rcpt-memo').value = s.memo;
+          showToast('見本レシートの内容を自動入力しました');
+        });
+      });
+
+      document.getElementById('form-receipt-confirm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const amount = Number(fd.get('amount') || 0);
+        if (amount <= 0) return;
+        const dateVal = String(fd.get('date') || TODAY);
+        state.transactions.push({
+          id: uid(), date: dateVal, type: 'expense',
+          category: String(fd.get('category') || '食費'), amount,
+          payment: String(fd.get('payment') || '現金'), kakeiboType: 'needs',
+          memo: String(fd.get('memo') || '').trim()
+        });
+        ui.kakeiboMonth = dateVal.slice(0, 7);
+        saveState();
+        closeReceiptModal();
+        showToast(`レシート内容（${formatYen(amount)}）を家計簿に記帳しました`);
+        render();
+      });
+
+      // =========================================================================
+      // 8. STATIC SHELL EVENTS (TABS, PALETTE, PRINT, DATA MODAL)
+      // =========================================================================
+
+      document.querySelectorAll('[data-set-palette]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyPalette(btn.dataset.setPalette);
+          saveState();
+          const names = { washi: '和紙・藍', matcha: '抹茶・竹紙', ai: '藍染・白磁', sumi: '墨夜（ダーク）' };
+          showToast(`配色テーマを「${names[btn.dataset.setPalette]}」に変更しました`);
+        });
+      });
+
+      document.getElementById('select-palette-mobile').addEventListener('change', (e) => {
+        applyPalette(e.target.value);
+        saveState();
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.activeTab = btn.dataset.tab;
+          if (ui.activeTab === 'calendar') ui.calendarMonth = ui.selectedDate.slice(0, 7);
+          if (ui.activeTab === 'kakeibo') ui.kakeiboMonth = ui.selectedDate.slice(0, 7);
+          render();
+        });
+      });
+
+      document.getElementById('btn-jump-today').addEventListener('click', () => {
+        ui.selectedDate = TODAY;
+        ui.calendarMonth = TODAY.slice(0, 7);
+        ui.kakeiboMonth = TODAY.slice(0, 7);
+        render();
+        showToast('本日のページへ移動しました');
+      });
+
+      // Print Modal
+      const printModal = document.getElementById('print-modal');
+      document.getElementById('btn-quick-print').addEventListener('click', () => openPrintPreview(ui.kakeiboMonth));
+      document.getElementById('btn-close-print-modal').addEventListener('click', () => {
+        printModal.classList.add('hidden'); printModal.classList.remove('flex');
+      });
+      printModal.addEventListener('click', (e) => {
+        if (e.target === printModal) { printModal.classList.add('hidden'); printModal.classList.remove('flex'); }
+      });
+      document.getElementById('btn-exec-print').addEventListener('click', () => { window.print(); });
+
+      // Data Modal
+      const modal = document.getElementById('data-modal');
+      document.getElementById('btn-open-data-modal').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+      document.getElementById('btn-close-data-modal').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+      modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
+
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        downloadFile(JSON.stringify(state, null, 2), `hibi_no_techo_${TODAY}.json`, 'application/json');
+        showToast('バックアップJSONを書き出しました');
+      });
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            render();
+            showToast('バックアップから復元しました');
+          } catch (err) { showToast('JSONファイルの形式が正しくありません'); }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const header = ['日付', '収支区分', '費目', '金額(円)', '決済方法', '家計簿分類', 'メモ'];
+        const kMap = Object.fromEntries(KAKEIBO_TYPES.map(k => [k.id, k.label]));
+        const rows = state.transactions.slice().sort((a, b) => a.date.localeCompare(b.date)).map(t => [
+          t.date, t.type === 'income' ? '収入' : '支出', t.category, t.amount, t.payment, kMap[t.kakeiboType] || '', t.memo || ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        downloadFile('\uFEFF' + [header.join(','), ...rows].join('\r\n'), `kakeibo_${TODAY}.csv`, 'text/csv;charset=utf-8;');
+        showToast('家計簿CSVを書き出しました');
+      });
+      document.getElementById('btn-reset-sample').addEventListener('click', () => {
+        state = buildInitialState(); saveState();
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        render(); showToast('見本データに初期化しました');
+      });
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        state = {
+          settings: { palette: state.settings.palette, weekStartsMonday: true, showRokuyo: true, monthlyBudget: 150000 },
+          schedules: [], diaries: {}, todos: [], habits: [], habitLogs: {},
+          transactions: [], garbageRules: [], fixedBills: [], procedures: []
+        };
+        saveState(); modal.classList.add('hidden'); modal.classList.remove('flex');
+        render(); showToast('全データを消去しました');
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
